@@ -1,3 +1,11 @@
+# VIGIL
+
+**Visual Intelligence for Global Insight & Learning** — a live 3D globe of the planet's public signals, used for good.
+
+VIGIL is a fork of [God's Eye View](https://github.com/bilawalsidhu/gods-eye-view) by Bilawal Sidhu and Sameh Khamis (MIT License), with Tailwind CSS (`tw:` prefix, see `src/tailwind.css`) and its own branding. It is not the official God's Eye View. The original README follows.
+
+---
+
 <div align="center">
 
 # 🌐 God's Eye View
