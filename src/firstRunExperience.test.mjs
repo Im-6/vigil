@@ -877,7 +877,8 @@ test('every outbound first-run link opens without opener or referrer', () => {
     'utf8',
   );
   const links = view.match(/<a [^>]*target="_blank"[^>]*>/g) || [];
-  assert.ok(links.length >= 7, 'the source and Halfpixel chips are outbound');
+  // VIGIL removed the Halfpixel social chips; any outbound link that
+  // remains or is added later must still drop opener and referrer.
   for (const link of links) {
     assert.match(link, /rel="noopener noreferrer"/, link);
   }

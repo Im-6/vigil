@@ -3,7 +3,7 @@
  * Stories reaches Stories' controls and stops at its root, before GEV's
  * document-level shortcuts; a key pressed anywhere else (nothing focused, or
  * a hidden GEV control) stops at the window, so nothing behind Stories acts
- * on it, unless it is one of a playing GEV scene's own on-globe controls.
+ * on it, unless it is one of a playing VIGIL scene's own on-globe controls.
  * Listeners on the window itself (Stories' own Escape and "/") still
  * run. Capture-phase listeners on the document run before the root and check
  * `body.stories-mode` themselves (hold Space to talk, focus traps).
@@ -12,7 +12,7 @@
  */
 export function guardStoriesKeyboard({ root, isOpen, win = window }) {
   const types = ['keydown', 'keyup', 'keypress'];
-  // A GEV scene playing in Stories keeps its own controls (the A/B slider,
+  // A VIGIL scene playing in Stories keeps its own controls (the A/B slider,
   // an embedded player's card): their keys reach them as outside Stories.
   const sceneControl = (target) =>
     root.ownerDocument.body.classList.contains('stories-scene') &&

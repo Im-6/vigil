@@ -31,7 +31,7 @@ const StoryScreen = defineAsyncComponent(
 );
 
 /**
- * GEV Stories, as the Stories prototype lays it out: a Stories button in
+ * VIGIL Stories, as the Stories prototype lays it out: a Stories button in
  * GEV's top-right row, Explore (the globe beside the story feed) and the
  * Story page. Both show GEV's own Cesium globe through their map areas.
  */
@@ -87,7 +87,7 @@ function watchCorner() {
 }
 
 // ── GEV's required credit line: bottom left of the map, at every size ──
-// A playing GEV scene turns on GEV's recording mode, whose rule drops the
+// A playing VIGIL scene turns on GEV's recording mode, whose rule drops the
 // credit to the window's bottom edge, under the Stories timeline. Measure
 // the map instead and pin the credit just inside it, playing or not.
 let creditSlot = null;
@@ -184,7 +184,7 @@ async function openExplore() {
   if (await store.controller.open()) markPopSeen();
 }
 
-// ── Opened in GEV: a toast that leads back to the story ──
+// ── Opened in VIGIL: a toast that leads back to the story ──
 let openedTimer = 0;
 watch(openedToast, (v) => {
   clearTimeout(openedTimer);
@@ -381,7 +381,7 @@ watch([mode, storyId], () => nextTick(watchCredit));
         @keydown.esc.stop.prevent="dismissPop"
       >
         <span class="k">{{ t('NEW') }}</span>
-        <h2 id="hPopT">{{ t('GEV Stories') }}</h2>
+        <h2 id="hPopT">{{ t('VIGIL Stories') }}</h2>
         <p>{{ t('Curated, interactive views of what is happening on Earth. Play one, take over the map whenever you like, then pick the story back up.') }}</p>
         <div class="row">
           <UiButton class="tbtn solid" @click="openExplore">{{ t('Browse stories') }}</UiButton>
@@ -389,7 +389,7 @@ watch([mode, storyId], () => nextTick(watchCredit));
         </div>
       </div>
       <div v-if="openedToast" id="hToast" class="h-toast glass gs-opened-toast" role="status">
-        <b>{{ t('Opened in GEV') }}</b>
+        <b>{{ t('Opened in VIGIL') }}</b>
         <span>{{ openedToast.title }} · {{ openedWhen }}</span>
         <UiButton class="tbtn" @click="backToStory">{{ t('Back to story') }}</UiButton>
       </div>

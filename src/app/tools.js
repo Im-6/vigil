@@ -211,7 +211,7 @@ export function createApplicationTools({
       smartLayersController.destroy();
     });
   }
-  // Stories: GEV scenes on this globe, from a Stories button. Its screens,
+  // Stories: VIGIL scenes on this globe, from a Stories button. Its screens,
   // styles, story data and controller load on first use.
   const storiesStore = useStoriesStore(applicationPinia());
   let voiceCommands;

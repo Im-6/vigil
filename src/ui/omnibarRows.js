@@ -680,7 +680,7 @@ const COMMANDS = Object.freeze([
   cmd('radio', msg('Enable Radio'), 'radio music news listen', 'radio', {
     kind: 'radio',
   }),
-  cmd('voice', msg('Talk to GEV'), 'voice mic microphone talk speak', 'radar', {
+  cmd('voice', msg('Talk to VIGIL'), 'voice mic microphone talk speak', 'radar', {
     kind: 'mic',
   }),
 ]);
@@ -869,7 +869,7 @@ const askRow = (text) => ({
   kind: 'ask',
   icon: null,
   query: text,
-  label: t('Ask GEV: “{query}”', { query: text }),
+  label: t('Ask VIGIL: “{query}”', { query: text }),
   hint: t('Opens chat'),
 });
 /** `shown`: the place as typed, for the label ("İstanbul", "iPhone store"). */
@@ -1537,7 +1537,7 @@ export function createOmnibar({
         key: 'sel:ask',
         kind: 'sel-ask',
         icon: null,
-        label: t('Ask GEV about {name}', { name }),
+        label: t('Ask VIGIL about {name}', { name }),
         hint: t('Opens chat'),
       },
       {

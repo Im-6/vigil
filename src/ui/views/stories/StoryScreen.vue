@@ -26,7 +26,7 @@ import StoryRail from './StoryRail.vue';
 import UiButton from '../../kit/UiButton.vue';
 
 /**
- * One story (prototype `.scr-story`): a GEV scene playing on GEV's Cesium
+ * One story (prototype `.scr-story`): a VIGIL scene playing on GEV's Cesium
  * globe, which shows through the map area.
  */
 const props = defineProps({ story: { type: Object, required: true } });
@@ -324,7 +324,7 @@ watch([k, page], () => nextTick(sizeCard));
       'sheet-hinting': sheetHint,
       'ctx-resizing': resizing,
     }"
-    :aria-label="t('GEV Story')"
+    :aria-label="t('VIGIL Story')"
     :data-sheet="sheet"
     data-chapters="timeline"
     :style="sectionStyle"

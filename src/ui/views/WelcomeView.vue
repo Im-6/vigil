@@ -2,7 +2,7 @@
 import { storeToRefs } from 'pinia';
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { msg, t } from '../../i18n/index.js';
-import { FIRST_RUN_LINKS, ENVIRONMENTAL_TITLE } from '../../firstRunCopy.js';
+import { ENVIRONMENTAL_TITLE } from '../../firstRunCopy.js';
 import UiButton from '../kit/UiButton.vue';
 import UiCheckbox from '../kit/UiCheckbox.vue';
 import UiIcon from '../kit/UiIcon.vue';
@@ -73,7 +73,7 @@ function onPrimary(event) {
   if (step.value < STEPS) go(step.value + 1);
   else if (event.detail <= 1) controls.value?.choose(start.value);
 }
-// GEV Stories opens in place: the card closes as Skip would, then Explore
+// VIGIL Stories opens in place: the card closes as Skip would, then Explore
 // takes the globe. The Stories announcement stays hidden while Stories loads,
 // so it does not flash up between the card closing and Explore opening; it is
 // still not marked seen. The card is left out where Stories is not offered.
@@ -129,34 +129,6 @@ const LEADS = [
   msg('Pick one to begin with. You can change everything later.'),
   msg('That is all you need to get going.'),
 ];
-
-// A callout opens from the chip's start edge unless that would run past the
-// scrolling list, which clips it; then it opens from the end edge, and where
-// neither side has room it narrows (and wraps) to the roomier side.
-function alignCallout(event) {
-  const chip = event.target?.closest?.('[data-callout]');
-  const list = chip?.closest('.first-run-choices');
-  if (!chip || !list) return;
-  delete chip.dataset.calloutAlign;
-  chip.style.removeProperty('--first-run-callout-max');
-  const after = globalThis.getComputedStyle?.(chip, '::after');
-  const width = parseFloat(after?.width);
-  if (!Number.isFinite(width)) return;
-  const box = chip.getBoundingClientRect();
-  const bounds = list.getBoundingClientRect();
-  const inset = parseFloat(after.insetInlineStart) || 0;
-  const extra = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
-    .reduce((sum, key) => sum + (parseFloat(after[key]) || 0), 0);
-  const size = after.boxSizing === 'border-box' ? width : width + extra;
-  const rtl = globalThis.getComputedStyle?.(chip).direction === 'rtl';
-  const roomStart = rtl ? box.right - inset - bounds.left : bounds.right - box.left - inset;
-  const roomEnd = rtl ? bounds.right - box.left - inset : box.right - inset - bounds.left;
-  if (size <= roomStart) return;
-  if (roomEnd > roomStart) chip.dataset.calloutAlign = 'end';
-  if (size > Math.max(roomStart, roomEnd)) {
-    chip.style.setProperty('--first-run-callout-max', `${Math.floor(Math.max(roomStart, roomEnd))}px`);
-  }
-}
 
 // A refused save puts the box back where the stored preference is.
 function onSuppress(event) {
@@ -266,47 +238,13 @@ function onSuppress(event) {
         <div v-if="stories.available" class="first-run-link-card first-run-stories">
           <div class="first-run-preview first-run-preview--stories" aria-hidden="true"><UiIcon name="movie" :size="null" /></div>
           <div class="first-run-link-body">
-            <p class="first-run-mode-title"><strong translate="no">GEV Stories</strong> <span class="first-run-tag">{{ t('NEW') }}</span></p>
+            <p class="first-run-mode-title"><strong translate="no">VIGIL Stories</strong> <span class="first-run-tag">{{ t('NEW') }}</span></p>
             <p class="first-run-mode-copy">{{ t('Curated, interactive views of what is happening on Earth. Play one, take over the map whenever you like, then pick the story back up.') }}</p>
           </div>
           <UiButton class="first-run-link-button" data-first-run-stories :aria-disabled="String(settling || launcher?.busy === 'true')" @click="openStories">{{ t('BROWSE STORIES') }}</UiButton>
         </div>
       </section>
 
-
-      <section class="first-run-section" aria-labelledby="first-run-more-heading">
-        <h3 id="first-run-more-heading" class="first-run-section-title">{{ t('More from Halfpixel') }}</h3>
-        <div class="first-run-link-row first-run-link-row--chips" @pointerover="alignCallout" @focusin="alignCallout">
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.youtube" :data-callout="t('Bilawal on YouTube')" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">▶</span>
-            <span class="first-run-link-body"><strong translate="no">YouTube</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.x" :data-callout="t('Bilawal on {site}', { site: 'X' })" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">X</span>
-            <span class="first-run-link-body"><strong translate="no">X</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.instagram" :data-callout="t('Bilawal on {site}', { site: 'Instagram' })" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">IG</span>
-            <span class="first-run-link-body"><strong translate="no">Instagram</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.linkedin" :data-callout="t('Bilawal on {site}', { site: 'LinkedIn' })" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">in</span>
-            <span class="first-run-link-body"><strong translate="no">LinkedIn</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.website" :data-callout="t('Bilawal\'s website')" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">B</span>
-            <span class="first-run-link-body"><strong translate="no">bilawal.ai</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.halfpixel" :data-callout="t('The studio behind GEV')" target="_blank" rel="noopener noreferrer">
-            <span class="first-run-link-badge" aria-hidden="true">HP</span>
-            <span class="first-run-link-body"><strong translate="no">halfpixel.ai</strong></span>
-          </a>
-          <a class="first-run-link-card first-run-link-card--quiet" :href="FIRST_RUN_LINKS.source" target="_blank" rel="noopener noreferrer" :data-callout="t('Open source. Self-host, fork, add a layer.')">
-            <span class="first-run-link-badge" aria-hidden="true">&lt;/&gt;</span>
-            <span class="first-run-link-body"><strong translate="no">GitHub</strong></span>
-          </a>
-        </div>
-      </section>
       </div>
      </Transition>
     </div>

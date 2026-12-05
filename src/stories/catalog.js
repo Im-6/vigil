@@ -1,7 +1,7 @@
 import { SCENE_RECIPES } from '../scenes/recipes.js';
 import { msg } from '../i18n/index.js';
 /**
- * Stories are GEV scenes, played on GEV's own globe: the scenes GEV
+ * Stories are VIGIL scenes, played on GEV's own globe: the scenes GEV
  * ships (recipes with a camera path) and the scenes the person authored and
  * saved to Stories from the AUTHORING panel.
  *
@@ -180,7 +180,7 @@ function sceneContext(recipe) {
     ...(own.area ? { area: own.area } : {}),
     ...(own.tMinMs != null ? { tMinMs: own.tMinMs, tMaxMs: own.tMaxMs } : {}),
     description:
-      own.description ?? msg('A GEV scene, played on the live globe.'),
+      own.description ?? msg('A VIGIL scene, played on the live globe.'),
     places: own.places ?? [],
     moments: own.moments ?? [],
     // The layers' own names on the legend.
@@ -255,7 +255,7 @@ const describe = (scene) =>
     ? msg(
         'A draft, not saved as a story yet. Use SAVE TO STORIES in AUTHORING to save it.',
       )
-    : msg('A scene you made in GEV, played on the live globe.');
+    : msg('A scene you made in VIGIL, played on the live globe.');
 
 /**
  * A scene the person saved to Stories (SceneDirector.storyScenes()). Its

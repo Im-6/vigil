@@ -91,7 +91,7 @@ const count = computed(() =>
 );
 
 // ── Chips and filters ──
-// Every story is a GEV scene: a "made with" filter would not narrow anything.
+// Every story is a VIGIL scene: a "made with" filter would not narrow anything.
 // The topic chips and region choices are the ones the stories carry, so
 // none of them narrows the feed to nothing.
 const topics = computed(() => topicsOf(all.value));
@@ -380,7 +380,7 @@ defineExpose({
   <section
     id="scrExplore"
     class="scr scr-explore"
-    :aria-label="t('GEV Stories explore')"
+    :aria-label="t('VIGIL Stories explore')"
   >
     <StoriesHeader
       screen="explore"
@@ -430,7 +430,7 @@ defineExpose({
               :aria-label="t('Story list size. Drag, or press to change')"
               @keydown="onGripKey"
             ></UiButton>
-            <h1>{{ t('GEV Stories') }}</h1>
+            <h1>{{ t('VIGIL Stories') }}</h1>
             <span
               id="exCount"
               :aria-label="
