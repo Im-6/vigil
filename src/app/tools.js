@@ -253,7 +253,8 @@ export function createApplicationTools({
   // lifetime rather than to whoever last pressed the button. A row's fly-to
   // goes through the shell's navigation policy, as Import's does.
   // `drawMarkActions` are an application's own buttons on a drawn area's or
-  // line's row (annotations/drawMarks.js); the standalone shell adds none.
+  // line's row (annotations/drawMarks.js); VIGIL's standalone shell adds the
+  // geofence "Watch" action (src/geofence/).
   const drawTool = initDrawTool({
     viewer,
     annotations,
@@ -263,6 +264,9 @@ export function createApplicationTools({
     markActions: drawMarkActions,
   });
   defer(() => drawTool?.destroy());
+  // Fork addition: row actions that track shapes over time (VIGIL geofences)
+  // get the board, so a removed or hidden shape stops or pauses them.
+  for (const action of drawMarkActions) action.attach?.({ annotations });
   // UTILITIES ▸ Import: the person's own GeoJSON/KML/KMZ/GPX files, each its
   // own data source. They live for the page session, so the application
   // lifetime removes them and the drop listeners on the viewer container.

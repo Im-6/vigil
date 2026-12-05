@@ -4841,5 +4841,13 @@
   "Dismiss": "Verwerfen",
   "Keep": "Behalten",
   "Keep this outline on the board (K)": "Diesen Umriss behalten (K)",
-  "Search outline": "Suchumriss"
+  "Search outline": "Suchumriss",
+  "Watch {name} for entries and exits": "{name} auf Ein- und Austritte überwachen",
+  "Stopped watching.": "Überwachung beendet.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "Überwachung aktiv. Schalte Flüge oder Schiffe ein, um Warnungen zu erhalten.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "Überwachung aktiv: Warnung, wenn Flugzeuge oder Schiffe ein- oder austreten. Jetzt {count} innerhalb.",
+  "{label} entered {zone}": "{label} ist in {zone} eingetreten",
+  "{label} left {zone}": "{label} hat {zone} verlassen",
+  "{count} contacts entered {zone}": "{count} Kontakte sind in {zone} eingetreten",
+  "{count} contacts left {zone}": "{count} Kontakte haben {zone} verlassen"
 }

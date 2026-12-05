@@ -4950,5 +4950,13 @@
   "Dismiss": "Descartar",
   "Keep": "Conservar",
   "Keep this outline on the board (K)": "Mantener este contorno en el mapa (K)",
-  "Search outline": "Contorno de búsqueda"
+  "Search outline": "Contorno de búsqueda",
+  "Watch {name} for entries and exits": "Vigilar entradas y salidas de {name}",
+  "Stopped watching.": "Vigilancia detenida.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "Vigilando. Activa Vuelos o Buques para recibir alertas.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "Vigilando: alertas cuando aeronaves o buques entren o salgan. {count} dentro ahora.",
+  "{label} entered {zone}": "{label} entró en {zone}",
+  "{label} left {zone}": "{label} salió de {zone}",
+  "{count} contacts entered {zone}": "{count} contactos entraron en {zone}",
+  "{count} contacts left {zone}": "{count} contactos salieron de {zone}"
 }

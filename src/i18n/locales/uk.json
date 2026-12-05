@@ -5059,5 +5059,13 @@
   "Dismiss": "Закрити",
   "Keep": "Залишити",
   "Keep this outline on the board (K)": "Зберегти цей контур на дошці (K)",
-  "Search outline": "Контур пошуку"
+  "Search outline": "Контур пошуку",
+  "Watch {name} for entries and exits": "Стежити за входом і виходом: {name}",
+  "Stopped watching.": "Спостереження зупинено.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "Спостереження ввімкнено. Увімкніть «Рейси» або «Судна», щоб отримувати сповіщення.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "Спостереження ввімкнено: сповіщення, коли літаки чи судна входять або виходять. Зараз усередині: {count}.",
+  "{label} entered {zone}": "{label} увійшов у зону {zone}",
+  "{label} left {zone}": "{label} залишив зону {zone}",
+  "{count} contacts entered {zone}": "У зону {zone} увійшли контакти: {count}",
+  "{count} contacts left {zone}": "Зону {zone} залишили контакти: {count}"
 }

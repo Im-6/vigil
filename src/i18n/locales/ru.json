@@ -5059,5 +5059,13 @@
   "Dismiss": "Скрыть",
   "Keep": "Оставить",
   "Keep this outline on the board (K)": "Сохранить этот контур на доске (K)",
-  "Search outline": "Контур поиска"
+  "Search outline": "Контур поиска",
+  "Watch {name} for entries and exits": "Следить за входом и выходом: {name}",
+  "Stopped watching.": "Наблюдение остановлено.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "Наблюдение включено. Включите «Рейсы» или «Суда», чтобы получать оповещения.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "Наблюдение включено: оповещение, когда воздушные или морские суда входят или выходят. Сейчас внутри: {count}.",
+  "{label} entered {zone}": "{label} вошёл в зону {zone}",
+  "{label} left {zone}": "{label} покинул зону {zone}",
+  "{count} contacts entered {zone}": "В зону {zone} вошли контакты: {count}",
+  "{count} contacts left {zone}": "Зону {zone} покинули контакты: {count}"
 }

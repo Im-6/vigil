@@ -1,8 +1,15 @@
 import { createAssetDirectorySource } from '../director/packs/source.js';
 import { createApplicationTools } from '../app/tools.js';
+import { createGeofences } from '../geofence/index.js';
 import { startStandaloneChrome } from './startupChrome.js';
 import { loadToolCatalog } from './toolCatalog.js';
 export function createStandaloneTools(options) {
+  // Fork addition: VIGIL geofences — a "Watch" button on drawn areas.
+  const geofences = createGeofences({
+    dataManager: options?.data?.dataManager,
+    notify: (message) => options?.controls?.styleManager?._showToast?.(message),
+    defer: options?.defer,
+  });
   return createApplicationTools({
     startChrome: startStandaloneChrome,
     sceneDataPacks: {
@@ -17,6 +24,7 @@ export function createStandaloneTools(options) {
       },
     },
     ...options,
+    drawMarkActions: [geofences.action, ...(options?.drawMarkActions ?? [])],
     voice: {
       supportedProviders: ['openai', 'gemini'],
       panel: true,

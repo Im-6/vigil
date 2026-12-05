@@ -4732,5 +4732,13 @@
   "Dismiss": "閉じる",
   "Keep": "残す",
   "Keep this outline on the board (K)": "この輪郭をボードに残す (K)",
-  "Search outline": "検索の輪郭"
+  "Search outline": "検索の輪郭",
+  "Watch {name} for entries and exits": "{name} への出入りを監視",
+  "Stopped watching.": "監視を停止しました。",
+  "Watching. Turn on Flights or Vessels to get alerts.": "監視中です。アラートを受け取るにはフライトまたは船舶をオンにしてください。",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "監視中：航空機や船舶が出入りするとアラートを表示します。現在 {count} 件が内側にあります。",
+  "{label} entered {zone}": "{label} が {zone} に入りました",
+  "{label} left {zone}": "{label} が {zone} から出ました",
+  "{count} contacts entered {zone}": "{count} 件の目標が {zone} に入りました",
+  "{count} contacts left {zone}": "{count} 件の目標が {zone} から出ました"
 }

@@ -4841,5 +4841,13 @@
   "Dismiss": "Stäng",
   "Keep": "Behåll",
   "Keep this outline on the board (K)": "Behåll denna gräns på kartan (K)",
-  "Search outline": "Sökgräns"
+  "Search outline": "Sökgräns",
+  "Watch {name} for entries and exits": "Bevaka in- och utpassager i {name}",
+  "Stopped watching.": "Bevakningen har stoppats.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "Bevakar. Slå på Flygningar eller Fartyg för att få aviseringar.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "Bevakar: avisering när luftfartyg eller fartyg passerar in eller ut. {count} innanför nu.",
+  "{label} entered {zone}": "{label} passerade in i {zone}",
+  "{label} left {zone}": "{label} lämnade {zone}",
+  "{count} contacts entered {zone}": "{count} kontakter passerade in i {zone}",
+  "{count} contacts left {zone}": "{count} kontakter lämnade {zone}"
 }

@@ -4732,5 +4732,13 @@
   "Dismiss": "關閉",
   "Keep": "保留",
   "Keep this outline on the board (K)": "保留此輪廓在畫板上 (K)",
-  "Search outline": "搜索輪廓"
+  "Search outline": "搜索輪廓",
+  "Watch {name} for entries and exits": "監視 {name} 的進出",
+  "Stopped watching.": "已停止監視。",
+  "Watching. Turn on Flights or Vessels to get alerts.": "正在監視。開啟航班或船舶即可接收警報。",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "正在監視：飛機或船舶進出時發出警報。當前內部有 {count} 個。",
+  "{label} entered {zone}": "{label} 進入了 {zone}",
+  "{label} left {zone}": "{label} 離開了 {zone}",
+  "{count} contacts entered {zone}": "{count} 個目標進入了 {zone}",
+  "{count} contacts left {zone}": "{count} 個目標離開了 {zone}"
 }

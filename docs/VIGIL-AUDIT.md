@@ -48,14 +48,12 @@ capability.
 | 1. Categorized layer controller + density | **Exists** | Data Layers panel grouped by domain (Movement, …); density `dm=DENSE/BALANCED/SPARSE` + `dd` percent in the hash. |
 | 2. Multi-feed ingestion + inspection drawer | **Exists** | ADS-B (adsb.lol, OpenSky), AIS, CelesTrak/TLE, FIRMS and 100+ sources (`DATA_SOURCES.md`); entity cards show heading/alt/speed/source with trails. |
 | 3. Timeline scrubber | **Partly exists** | World Timeline (`src/ui/views/panels/WorldTimeline.vue`) scrubs time-aware layers (weather, satellites, launches) at real-time, 1 min/s, 1 h/s, 1 d/s, 1 wk/s. **Gap:** replay of recorded flight/vessel tracks (pattern-of-life) — live feeds keep short trails, not a history buffer. |
-| 4. Geofencing + alerts | **Partly exists** | Users can draw shapes/marks (`src/annotations/`), and point-in-polygon helpers exist (`src/sources/featureGeometry.js`). **Gap:** entry/exit alerts when tracked entities cross a drawn zone. |
+| 4. Geofencing + alerts | **Done** | Draw an area (UTILITIES ▸ Draw), press its radar **Watch** button: VIGIL checks flights, military aircraft and vessels every 5 s (`src/geofence/`) and toasts each entry/exit. Only observed crossings alert — a contact must be seen on one side, then the other — so feed refreshes and dropouts don't cause false alarms. Removed shapes stop their fence; hidden ones pause. Translated into all 14 languages. Tests: `src/geofence/watcher.test.mjs`. |
 | 5. Offline / air-gapped mode | **Missing** | No switch that blocks external calls. Bundled data exists (Natural Earth regions, coastlines, cities) as a base. **Gap:** an `OFFLINE` mode that disables network layers, uses bundled/self-hosted imagery (PMTiles), and is enforced by a tightened `connect-src 'self'` CSP. |
 
 ## Recommended next phases (in order)
 
-1. **Geofence alerts** — reuse drawn shapes + existing point-in-polygon; a
-   watcher over enabled moving layers raises a toast/HUD alert on enter/exit.
-   Smallest gap, highest demo value.
+1. ~~Geofence alerts~~ — done (see Step 4).
 2. **Offline / air-gapped mode** — toggle in the Themes-style settings area;
    disable remote layers, switch to bundled/PMTiles imagery, and prove it with
    a zero-external-request test.

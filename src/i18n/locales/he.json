@@ -4950,5 +4950,13 @@
   "Dismiss": "סגירה",
   "Keep": "השארה",
   "Keep this outline on the board (K)": "שמירת קו מתאר זה על הלוח (K)",
-  "Search outline": "קו מתאר מחיפוש"
+  "Search outline": "קו מתאר מחיפוש",
+  "Watch {name} for entries and exits": "מעקב אחר כניסות ויציאות ב־{name}",
+  "Stopped watching.": "המעקב הופסק.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "המעקב פעיל. הפעילו טיסות או אוניות כדי לקבל התראות.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "המעקב פעיל: התראה כשכלי טיס או אוניות נכנסים או יוצאים. {count} בפנים כעת.",
+  "{label} entered {zone}": "{label} נכנס אל {zone}",
+  "{label} left {zone}": "{label} יצא מ־{zone}",
+  "{count} contacts entered {zone}": "{count} מגעים נכנסו אל {zone}",
+  "{count} contacts left {zone}": "{count} מגעים יצאו מ־{zone}"
 }

@@ -5277,5 +5277,13 @@
   "Dismiss": "إغلاق",
   "Keep": "إبقاء",
   "Keep this outline on the board (K)": "الإبقاء على هذا المخطط على اللوحة (K)",
-  "Search outline": "مخطط البحث"
+  "Search outline": "مخطط البحث",
+  "Watch {name} for entries and exits": "مراقبة {name} للدخول والخروج",
+  "Stopped watching.": "توقفت المراقبة.",
+  "Watching. Turn on Flights or Vessels to get alerts.": "المراقبة جارية. شغّل الرحلات أو السفن لتلقي التنبيهات.",
+  "Watching: alerts when aircraft or vessels enter or leave. {count} inside now.": "المراقبة جارية: تنبيه عند دخول الطائرات أو السفن أو خروجها. {count} في الداخل الآن.",
+  "{label} entered {zone}": "دخل {label} إلى {zone}",
+  "{label} left {zone}": "غادر {label} {zone}",
+  "{count} contacts entered {zone}": "دخل {count} من الأهداف إلى {zone}",
+  "{count} contacts left {zone}": "غادر {count} من الأهداف {zone}"
 }
