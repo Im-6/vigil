@@ -1,4 +1,6 @@
 import './tailwind.css';
+// Fork addition: VIGIL themes (fonts, light/dark, accents, Themes page).
+import './themes/index.js';
 import { createStandaloneApplication } from './standalone/application.js';
 import { startPageLocale } from './i18n/page.js';
 import { describeError } from './app/errors.js';

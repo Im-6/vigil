@@ -77,6 +77,8 @@ const tidy = (markup) => markup.replace(/\s+/g, ' ');
 const NATIVE_RANGES = {
   'src/ui/views/panels/RadioTuner.vue': 1,
   'src/ui/views/panels/WorldTimeline.vue': 1,
+  // Fork addition: the Themes page's hue picker paints its own rainbow track.
+  'src/themes/ThemesPage.vue': 1,
 };
 const RAW_BUTTON = /<button\b/gi;
 // A tag whose class, static or bound (alone or in a `v-bind` object), names

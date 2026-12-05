@@ -1,0 +1,24 @@
+/*
+ * Hand-written theme touches (fork addition) that the generator cannot infer.
+ * Light mode is driven by :root[data-theme="light"]; see
+ * src/themes/generated/theme-variants.css for the generated part.
+ */
+
+/* Smooth the switch between modes and accents. */
+:root.vigil-theme-animating,
+:root.vigil-theme-animating * {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease !important;
+}
+
+/* The page background behind the globe while it loads. */
+:root[data-theme='light'] body {
+  background: var(--bg-dark);
+}
+
+/* Native form popups follow the mode. */
+:root[data-theme='light'] select {
+  color-scheme: light;
+}

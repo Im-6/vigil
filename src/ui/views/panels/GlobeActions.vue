@@ -6,6 +6,7 @@ import { useGlobeActionsStore } from '../../stores/globeActions.js';
 import GlobeCompass from './GlobeCompass.vue';
 import UiButton from '../../kit/UiButton.vue';
 import UiIcon from '../../kit/UiIcon.vue';
+import { openThemes } from '../../../themes/themeState.js';
 
 // The top-center camera and share actions. The shell answers the buttons
 // through the store and publishes a clear under way, which keeps the button
@@ -32,6 +33,10 @@ const tilted = computed(() => Boolean(camera.value?.tilted));
   <GlobeCompass @click="act('northUp')" />
   <UiButton id="reset-globe-view" :aria-label="resetBusy ? t('Resetting to full globe view') : t('Reset to full globe view')" :title="t('Reset camera and return to full globe view')" @click="act('reset')">
     <UiIcon name="public" :size="null" />
+  </UiButton>
+  <!-- Fork addition: VIGIL Themes page. -->
+  <UiButton id="vigil-themes-btn" :aria-label="t('Themes')" :title="t('Themes')" @click="openThemes()">
+    <UiIcon name="palette" :size="null" />
   </UiButton>
 </nav>
 </template>

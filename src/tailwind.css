@@ -6,14 +6,16 @@
  * - Preflight (Tailwind's CSS reset) is deliberately NOT imported, so the
  *   existing hand-written styles (style.css and the component CSS) look
  *   exactly as they did.
- * - Tailwind lives in cascade layers; the app's CSS is unlayered, so where
- *   both style the same property, the app's CSS wins. Add `!` to force a
- *   utility: `tw:p-4!`.
+ * - Utilities are NOT in a cascade layer. The app's stylesheet starts with an
+ *   unlayered `* { margin: 0; padding: 0 }`, which would beat any layered
+ *   utility; unlayered, `tw:p-4` (one class) beats it. Against the app's own
+ *   class rules, equal specificity falls to source order and this file loads
+ *   first, so add `!` to force a utility there: `tw:p-4!`.
  */
-@layer theme, base, components, utilities;
+@layer theme;
 
 @import 'tailwindcss/theme.css' layer(theme) prefix(tw);
-@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import 'tailwindcss/utilities.css' source(none);
 
 /* Only scan files that can hold class names; skip the large data bundles. */
 @source '../index.html';
