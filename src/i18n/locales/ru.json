@@ -5067,5 +5067,10 @@
   "{label} entered {zone}": "{label} вошёл в зону {zone}",
   "{label} left {zone}": "{label} покинул зону {zone}",
   "{count} contacts entered {zone}": "В зону {zone} вошли контакты: {count}",
-  "{count} contacts left {zone}": "Зону {zone} покинули контакты: {count}"
+  "{count} contacts left {zone}": "Зону {zone} покинули контакты: {count}",
+  "Go offline": "Перейти в офлайн",
+  "Go online": "Вернуться в онлайн",
+  "Offline · air-gapped": "Офлайн · изоляция",
+  "{count} blocked": "Заблокировано: {count}",
+  "Unavailable in offline mode — it needs the internet": "Недоступно в офлайн-режиме — нужен интернет"
 }

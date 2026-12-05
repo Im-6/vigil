@@ -10,6 +10,7 @@
  * depth for a link anyone can craft and send.
  */
 import { HUD_LAYOUTS, LEGACY_SONAR_HUD_LAYOUTS } from '../hudLayouts.js';
+import { OFFLINE_MAP_STACK, isOffline } from '../offline/state.js';
 
 /** Camera altitude bounds in metres: just above the surface to past the Moon. */
 export const ALT_MIN_M = 1;
@@ -33,9 +34,10 @@ const finiteOr = (value, fallback) =>
  * Returns the parsed share state with every camera value in range and the
  * free-text fields whitelisted. `null` passes through (no restorable view).
  * @param {object|null} state
+ * @param {{offline?: boolean}} [options] Offline mode forces the bundled map.
  * @returns {object|null}
  */
-export function guardShareState(state) {
+export function guardShareState(state, { offline = isOffline() } = {}) {
   if (!state || typeof state !== 'object') return null;
   const lat = Number(state.lat);
   const lon = Number(state.lon);
@@ -54,6 +56,11 @@ export function guardShareState(state) {
     roll: finiteOr(Number(state.roll), 0),
     bloomVersion: state.bloomVersion === 2 ? 2 : 1,
     hudVariant: HUD_NAMES.has(hud) ? hud : 'tactical',
-    mapStack: MAP_ID.test(map) ? map : 'photoreal',
+    // Offline mode only has the bundled imagery, whatever the link names.
+    mapStack: offline
+      ? OFFLINE_MAP_STACK
+      : MAP_ID.test(map)
+        ? map
+        : 'photoreal',
   };
 }

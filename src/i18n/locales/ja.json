@@ -4740,5 +4740,10 @@
   "{label} entered {zone}": "{label} が {zone} に入りました",
   "{label} left {zone}": "{label} が {zone} から出ました",
   "{count} contacts entered {zone}": "{count} 件の目標が {zone} に入りました",
-  "{count} contacts left {zone}": "{count} 件の目標が {zone} から出ました"
+  "{count} contacts left {zone}": "{count} 件の目標が {zone} から出ました",
+  "Go offline": "オフラインにする",
+  "Go online": "オンラインに戻す",
+  "Offline · air-gapped": "オフライン · 隔離",
+  "{count} blocked": "{count} 件をブロック",
+  "Unavailable in offline mode — it needs the internet": "オフラインモードでは使用できません — インターネットが必要です"
 }

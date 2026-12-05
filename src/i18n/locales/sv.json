@@ -4849,5 +4849,10 @@
   "{label} entered {zone}": "{label} passerade in i {zone}",
   "{label} left {zone}": "{label} lämnade {zone}",
   "{count} contacts entered {zone}": "{count} kontakter passerade in i {zone}",
-  "{count} contacts left {zone}": "{count} kontakter lämnade {zone}"
+  "{count} contacts left {zone}": "{count} kontakter lämnade {zone}",
+  "Go offline": "Gå offline",
+  "Go online": "Gå online",
+  "Offline · air-gapped": "Offline · isolerad",
+  "{count} blocked": "{count} blockerade",
+  "Unavailable in offline mode — it needs the internet": "Inte tillgängligt i offlineläge – kräver internet"
 }

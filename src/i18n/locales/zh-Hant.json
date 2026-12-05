@@ -4740,5 +4740,10 @@
   "{label} entered {zone}": "{label} 進入了 {zone}",
   "{label} left {zone}": "{label} 離開了 {zone}",
   "{count} contacts entered {zone}": "{count} 個目標進入了 {zone}",
-  "{count} contacts left {zone}": "{count} 個目標離開了 {zone}"
+  "{count} contacts left {zone}": "{count} 個目標離開了 {zone}",
+  "Go offline": "切換到離線",
+  "Go online": "恢復在線",
+  "Offline · air-gapped": "離線 · 物理隔離",
+  "{count} blocked": "已阻止 {count} 個",
+  "Unavailable in offline mode — it needs the internet": "離線模式下不可用——需要互聯網"
 }

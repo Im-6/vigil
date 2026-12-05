@@ -15,6 +15,11 @@
 import { findFrame, findGlobe, rendererOf } from '../render/rendererOf.js';
 import { ESRI_IMAGERY_CREDIT, ESRI_TILES } from './attribution.js';
 import { KEYLESS_TERRAIN_URL } from './keylessTerrain.js';
+import {
+  NATURAL_EARTH_CREDIT,
+  NATURAL_EARTH_MAX_LEVEL,
+  naturalEarthTiles,
+} from './naturalEarth.js';
 
 /** Esri World Imagery's deepest level (its tile info lists levels 0–23). */
 const ESRI_MAX_LEVEL = 23;
@@ -211,6 +216,14 @@ async function loadPhotoreal(
 
 export const globeMapEngine = Object.freeze({
   imagery: Object.freeze({
+    naturalEarth: () =>
+      Object.freeze({
+        kind: 'xyz',
+        url: naturalEarthTiles(),
+        tiling: 'geographic',
+        maxLevel: NATURAL_EARTH_MAX_LEVEL,
+        credit: credit(NATURAL_EARTH_CREDIT),
+      }),
     osm: () =>
       Object.freeze({
         kind: 'xyz',
@@ -257,6 +270,8 @@ export const globeMapEngine = Object.freeze({
      * Re:Earth's keyless terrain. While it does not answer, the ellipsoid
      * stands in as a fallback the map stack tries the terrain again behind.
      */
+    /** The bare ellipsoid: no terrain service, so nothing to fetch. */
+    ellipsoid: async () => ({ provider: null, spec: { kind: 'ellipsoid' } }),
     keyless: async ({ signal } = {}) => {
       if (await keylessTerrainAnswers(signal))
         return {

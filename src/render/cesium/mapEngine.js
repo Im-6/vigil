@@ -18,10 +18,23 @@ import {
   createIonImagery,
   createOsmImagery,
 } from './mapImagery.js';
+import {
+  NATURAL_EARTH_CREDIT,
+  NATURAL_EARTH_MAX_LEVEL,
+  naturalEarthTiles,
+} from '../../maps/naturalEarth.js';
 import { createKeylessTerrain, createWorldTerrain } from './mapTerrain.js';
 
 export const cesiumMapEngine = Object.freeze({
   imagery: Object.freeze({
+    // Fork addition (VIGIL offline mode): Cesium's bundled Natural Earth II.
+    naturalEarth: () =>
+      new Cesium.UrlTemplateImageryProvider({
+        url: naturalEarthTiles(),
+        tilingScheme: new Cesium.GeographicTilingScheme(),
+        maximumLevel: NATURAL_EARTH_MAX_LEVEL,
+        credit: new Cesium.Credit(NATURAL_EARTH_CREDIT),
+      }),
     osm: createOsmImagery,
     esri: createEsriImagery,
     /** `style`: the ion world imagery asset (`MAP_STACKS`' `style`). */
@@ -30,6 +43,9 @@ export const cesiumMapEngine = Object.freeze({
   terrain: Object.freeze({
     world: createWorldTerrain,
     keyless: createKeylessTerrain,
+    ellipsoid: async () => ({
+      provider: new Cesium.EllipsoidTerrainProvider(),
+    }),
   }),
   /** The layer a globe stack's imagery provider draws through. */
   createImageryLayer: (provider) => new Cesium.ImageryLayer(provider),

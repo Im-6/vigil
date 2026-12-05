@@ -5285,5 +5285,10 @@
   "{label} entered {zone}": "دخل {label} إلى {zone}",
   "{label} left {zone}": "غادر {label} {zone}",
   "{count} contacts entered {zone}": "دخل {count} من الأهداف إلى {zone}",
-  "{count} contacts left {zone}": "غادر {count} من الأهداف {zone}"
+  "{count} contacts left {zone}": "غادر {count} من الأهداف {zone}",
+  "Go offline": "التبديل إلى وضع عدم الاتصال",
+  "Go online": "العودة إلى الاتصال",
+  "Offline · air-gapped": "دون اتصال · معزول",
+  "{count} blocked": "{count} محظور",
+  "Unavailable in offline mode — it needs the internet": "غير متاح في وضع عدم الاتصال — يحتاج إلى الإنترنت"
 }

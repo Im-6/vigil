@@ -3,6 +3,7 @@
  * layer choices and persists changes to browser storage.
  */
 
+import { OFFLINE_LAYER_IDS, isOffline } from '../offline/state.js';
 import {
   LAYER_RESTORE_ORIGINS,
   LAYER_STATE_REGISTRY,
@@ -391,7 +392,15 @@ export class LayerStateCoordinator {
     this._restoreControllers = controllers;
     try {
       await this._waitForRestoreGate();
-      const enabled = new Set(this._durableState.enabledLayerIds);
+      // Fork addition (VIGIL offline mode): offline, only layers that work
+      // without the internet are switched on. The saved choice is kept, so
+      // the rest come back with the network.
+      const offline = isOffline();
+      const enabled = new Set(
+        this._durableState.enabledLayerIds.filter(
+          (id) => !offline || OFFLINE_LAYER_IDS.includes(id),
+        ),
+      );
       // Enabled Space Missions acquires Satellites, for its orbit data, after
       // Satellites' saved options apply.
       const missionsHoldSatellites = enabled.has('rocket-launches');

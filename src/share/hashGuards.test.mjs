@@ -63,3 +63,16 @@ test('legacy HUD names that old links carry still restore', () => {
     'cyber',
   );
 });
+
+test('offline mode opens every link on the bundled map', () => {
+  assert.equal(
+    guardShareState({ ...base, mapStack: 'esri-imagery' }, { offline: true })
+      .mapStack,
+    'offline',
+  );
+  assert.equal(
+    guardShareState({ ...base, mapStack: 'esri-imagery' }, { offline: false })
+      .mapStack,
+    'esri-imagery',
+  );
+});

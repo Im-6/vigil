@@ -4958,5 +4958,10 @@
   "{label} entered {zone}": "{label} נכנס אל {zone}",
   "{label} left {zone}": "{label} יצא מ־{zone}",
   "{count} contacts entered {zone}": "{count} מגעים נכנסו אל {zone}",
-  "{count} contacts left {zone}": "{count} מגעים יצאו מ־{zone}"
+  "{count} contacts left {zone}": "{count} מגעים יצאו מ־{zone}",
+  "Go offline": "מעבר למצב לא מקוון",
+  "Go online": "חזרה למצב מקוון",
+  "Offline · air-gapped": "לא מקוון · מנותק",
+  "{count} blocked": "{count} נחסמו",
+  "Unavailable in offline mode — it needs the internet": "לא זמין במצב לא מקוון — דרוש חיבור לאינטרנט"
 }

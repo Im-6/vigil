@@ -4849,5 +4849,10 @@
   "{label} entered {zone}": "{label} ist in {zone} eingetreten",
   "{label} left {zone}": "{label} hat {zone} verlassen",
   "{count} contacts entered {zone}": "{count} Kontakte sind in {zone} eingetreten",
-  "{count} contacts left {zone}": "{count} Kontakte haben {zone} verlassen"
+  "{count} contacts left {zone}": "{count} Kontakte haben {zone} verlassen",
+  "Go offline": "Offline gehen",
+  "Go online": "Online gehen",
+  "Offline · air-gapped": "Offline · abgeschottet",
+  "{count} blocked": "{count} blockiert",
+  "Unavailable in offline mode — it needs the internet": "Im Offlinemodus nicht verfügbar – benötigt das Internet"
 }

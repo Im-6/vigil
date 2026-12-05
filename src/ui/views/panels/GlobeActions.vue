@@ -7,6 +7,7 @@ import GlobeCompass from './GlobeCompass.vue';
 import UiButton from '../../kit/UiButton.vue';
 import UiIcon from '../../kit/UiIcon.vue';
 import { openThemes } from '../../../themes/themeState.js';
+import { isOffline, setOffline } from '../../../offline/state.js';
 
 // The top-center camera and share actions. The shell answers the buttons
 // through the store and publishes a clear under way, which keeps the button
@@ -17,6 +18,8 @@ const globe = useGlobeActionsStore();
 const { clearBusy, resetBusy, camera } = storeToRefs(globe);
 const { act } = globe;
 const tilted = computed(() => Boolean(camera.value?.tilted));
+// Fork addition: VIGIL offline / air-gapped mode (switching reloads the page).
+const offline = isOffline();
 </script>
 
 <template>
@@ -37,6 +40,9 @@ const tilted = computed(() => Boolean(camera.value?.tilted));
   <!-- Fork addition: VIGIL Themes page. -->
   <UiButton id="vigil-themes-btn" :aria-label="t('Themes')" :title="t('Themes')" @click="openThemes()">
     <UiIcon name="palette" :size="null" />
+  </UiButton>
+  <UiButton id="vigil-offline-btn" :aria-label="offline ? t('Go online') : t('Go offline')" :title="offline ? t('Go online') : t('Go offline')" :pressed="offline" @click="setOffline(!offline)">
+    <UiIcon name="cloud_off" :size="null" />
   </UiButton>
 </nav>
 </template>
