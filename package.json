@@ -85,6 +85,7 @@
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^20.14.6",
+    "@tailwindcss/postcss": "^4.3.5",
     "@vitejs/plugin-vue": "^5.2.4",
     "@vue/test-utils": "^2.5.1",
     "flag-icons": "7.5.0",
@@ -93,6 +94,7 @@
     "prettier": "3.9.6",
     "puppeteer": "^25.16.0",
     "sharp": "^0.35.4",
+    "tailwindcss": "^4.3.5",
     "typescript": "5.9.3",
     "vite": "^6.4.4",
     "vite-plugin-cesium": "^1.2.23",

@@ -1,0 +1,21 @@
+/*
+ * Tailwind CSS v4 for this fork.
+ *
+ * - Every class is prefixed: write `tw:flex tw:gap-2 tw:text-cyan-300`.
+ *   The prefix keeps Tailwind from colliding with the app's own class names.
+ * - Preflight (Tailwind's CSS reset) is deliberately NOT imported, so the
+ *   existing hand-written styles (style.css and the component CSS) look
+ *   exactly as they did.
+ * - Tailwind lives in cascade layers; the app's CSS is unlayered, so where
+ *   both style the same property, the app's CSS wins. Add `!` to force a
+ *   utility: `tw:p-4!`.
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* Only scan files that can hold class names; skip the large data bundles. */
+@source '../index.html';
+@source './**/*.{vue,js}';
+@source not './data';

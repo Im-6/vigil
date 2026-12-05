@@ -1,3 +1,4 @@
+import './tailwind.css';
 import { createStandaloneApplication } from './standalone/application.js';
 import { startPageLocale } from './i18n/page.js';
 import { describeError } from './app/errors.js';
