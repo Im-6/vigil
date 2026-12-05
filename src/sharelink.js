@@ -36,6 +36,8 @@ import {
   parseSharePath,
   shareLinkUrl,
 } from './share/shareLinkPath.js';
+// Fork addition: range-check every hash value at the boundary.
+import { guardShareState } from './share/hashGuards.js';
 
 /**
  * Share Links — URL Hash State Management
@@ -308,7 +310,7 @@ export class ShareLinkManager {
       library: normalizeLibraryTokens(params.get('lib')),
       sharedAtMs: decodeShareCreatedAtMs(params),
     };
-    return state;
+    return guardShareState(state);
   }
 
   /** Reserve restore lanes and hold URL writes for one incoming share. */

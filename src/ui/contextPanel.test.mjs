@@ -4654,7 +4654,7 @@ test('every card: three buttons at most and an Ask icon; Follow for what moves, 
   cards.select({ layerId: 'flights', id: 'test01' }, { follow: false });
   await nextTick();
   assert.deepEqual(labels().slice(0, 2), ['navigationFollow', 'keepPin']);
-  assert.match(labels()[2], /^Ask GEV about TEST01$/);
+  assert.match(labels()[2], /^Ask VIGIL about TEST01$/);
   assert.equal(labels().length, 3, 'no Fly to, no TR-3B, no long Ask button');
   $('.entity-card__action--ask-icon').click();
   assert.deepEqual(
