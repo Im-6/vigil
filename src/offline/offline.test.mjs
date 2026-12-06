@@ -177,3 +177,23 @@ test('offline map sources: only the bundled imagery, on the bare ellipsoid', () 
   );
   assert.ok(online.sources.some((s) => s.descriptor.id === 'offline'));
 });
+
+test('offline: switching on a networked layer is refused, local ones are not', async () => {
+  const { offlineLayerGuard, installOfflineLayerGuard } =
+    await import('./layerGuard.js');
+  const offline = offlineLayerGuard({ offline: () => true });
+  const online = offlineLayerGuard({ offline: () => false });
+  assert.match(offline({ layerId: 'flights', enabled: true }), /offline/i);
+  assert.equal(offline({ layerId: 'local-adsb', enabled: true }), null);
+  assert.equal(offline({ layerId: 'flights', enabled: false }), null);
+  assert.equal(online({ layerId: 'flights', enabled: true }), null);
+  let added = null;
+  const remove = installOfflineLayerGuard(
+    { addVisibilityGuard: (fn) => ((added = fn), () => (added = null)) },
+    { offline: () => true },
+  );
+  assert.equal(typeof added, 'function');
+  remove();
+  assert.equal(added, null);
+  assert.equal(typeof installOfflineLayerGuard(null), 'function');
+});

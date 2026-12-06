@@ -1,3 +1,4 @@
+import { OFFLINE_MAP_STACK, isOffline } from '../offline/state.js';
 import { createApplicationOperations } from './operations.js';
 import { registerDataCredits } from '../data/dataCredits.js';
 import { mountCreditsView } from '../ui/creditsView.js';
@@ -222,13 +223,20 @@ export async function createApplicationScene({
 
   loaderStatus.textContent = t('Initializing systems...');
 
+  // Fork addition (VIGIL offline mode): start on the bundled imagery, since
+  // every networked stack is unavailable and refuses the start-up switch.
+  const startStack = isOffline()
+    ? OFFLINE_MAP_STACK
+    : tileset
+      ? 'photoreal'
+      : 'esri-imagery';
   const mapStackController = new MapController(viewer, {
     requestRender: governorRequestRender,
     ...mapOptions,
     engine,
     googleTileset: tileset,
     cesiumToken,
-    initialStack: tileset ? 'photoreal' : 'esri-imagery',
+    initialStack: startStack,
     // Rebroadcast stack changes as 'gev:map-stack-changed' (subscribeMapStack
     // in mapStackEvents.js) so layers react without coupling MapStackController
     // to them. Fires on 'switching'/'ready'/'error'; listeners derive the
@@ -242,7 +250,7 @@ export async function createApplicationScene({
     onError: (message) => console.warn('[MapStack]', message),
   });
   defer(() => mapStackController.destroy());
-  await mapStackController.setStack(tileset ? 'photoreal' : 'esri-imagery', {
+  await mapStackController.setStack(startStack, {
     silent: true,
   });
 
