@@ -5202,5 +5202,13 @@
   "Go online": "Gå online",
   "Offline · air-gapped": "Offline · isolerad",
   "{count} blocked": "{count} blockerade",
-  "Unavailable in offline mode — it needs the internet": "Inte tillgängligt i offlineläge – kräver internet"
+  "Unavailable in offline mode — it needs the internet": "Inte tillgängligt i offlineläge – kräver internet",
+  "VIGIL couldn't start the 3D globe": "VIGIL kunde inte starta 3D-jordgloben",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "Webbläsaren lät inte VIGIL använda 3D-grafik (WebGL), som jordgloben behöver.",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "Slå på maskinvaruacceleration i webbläsarens inställningar och starta sedan om webbläsaren.",
+  "Close other tabs that show 3D maps or games, then try again.": "Stäng andra flikar som visar 3D-kartor eller spel och försök sedan igen.",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "Uppdatera webbläsaren och grafikdrivrutinerna, eller öppna VIGIL i en annan webbläsare.",
+  "VIGIL couldn't start": "VIGIL kunde inte starta",
+  "Something went wrong while loading. Trying again usually fixes it.": "Något gick fel under inläsningen. Oftast hjälper det att försöka igen.",
+  "Technical details": "Tekniska detaljer"
 }

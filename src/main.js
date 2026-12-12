@@ -6,8 +6,7 @@ import './themes/index.js';
 import './offline/index.js';
 import { createStandaloneApplication } from './standalone/application.js';
 import { startPageLocale } from './i18n/page.js';
-import { describeError } from './app/errors.js';
-import { t } from './i18n/index.js';
+import { showStartupFailure } from './app/startupFailure.js';
 import { PHOTON_SETTING as photonSetting } from './search/photonSetting.js';
 
 // The page's language loads before any view renders: its catalog, then the
@@ -27,12 +26,9 @@ const application = startPageLocale(document).then(() =>
 application
   .then((app) => app.start())
   .catch((error) => {
-    console.error("God's Eye View initialization failed:", error);
-    const loaderStatus = document.querySelector(
-      '#loading-screen .loader-status',
-    );
-    loaderStatus.textContent = t('Error: {message}', {
-      message: describeError(error),
-    });
-    loaderStatus.style.color = '#ff4444';
+    console.error('VIGIL initialization failed:', error);
+    // A plain explanation and what to try, instead of the raw error line
+    // (src/app/startupFailure.js). The raw message stays under Technical
+    // details.
+    showStartupFailure(error);
   });

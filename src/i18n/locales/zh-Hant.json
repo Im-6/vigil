@@ -5072,5 +5072,13 @@
   "Go online": "恢復在線",
   "Offline · air-gapped": "離線 · 物理隔離",
   "{count} blocked": "已阻止 {count} 個",
-  "Unavailable in offline mode — it needs the internet": "離線模式下不可用——需要互聯網"
+  "Unavailable in offline mode — it needs the internet": "離線模式下不可用——需要互聯網",
+  "VIGIL couldn't start the 3D globe": "VIGIL 無法啟動 3D 地球",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "你的瀏覽器不允許 VIGIL 使用 3D 圖形（WebGL），而地球需要它。",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "在瀏覽器設置中開啟硬件加速，然後重啟瀏覽器。",
+  "Close other tabs that show 3D maps or games, then try again.": "關閉其他顯示 3D 地圖的標籤頁，然後重試。",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "更新瀏覽器和顯卡驅動，或在其他瀏覽器中打開 VIGIL。",
+  "VIGIL couldn't start": "VIGIL 無法啟動",
+  "Something went wrong while loading. Trying again usually fixes it.": "加載時出了問題。重試通常可以解決。",
+  "Technical details": "技術詳情"
 }

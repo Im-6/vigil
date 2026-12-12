@@ -5332,5 +5332,13 @@
   "Go online": "חזרה למצב מקוון",
   "Offline · air-gapped": "לא מקוון · מנותק",
   "{count} blocked": "{count} נחסמו",
-  "Unavailable in offline mode — it needs the internet": "לא זמין במצב לא מקוון — דרוש חיבור לאינטרנט"
+  "Unavailable in offline mode — it needs the internet": "לא זמין במצב לא מקוון — דרוש חיבור לאינטרנט",
+  "VIGIL couldn't start the 3D globe": "VIGIL לא הצליח להפעיל את הגלובוס התלת-ממדי",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "הדפדפן לא אפשר ל-VIGIL להשתמש בגרפיקה תלת-ממדית (WebGL), שהגלובוס זקוק לה.",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "הפעל האצת חומרה בהגדרות הדפדפן, ואז הפעל מחדש את הדפדפן.",
+  "Close other tabs that show 3D maps or games, then try again.": "סגור כרטיסיות אחרות שמציגות מפות או משחקים בתלת-ממד, ואז נסה שוב.",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "עדכן את הדפדפן ואת מנהלי ההתקן של הגרפיקה, או פתח את VIGIL בדפדפן אחר.",
+  "VIGIL couldn't start": "VIGIL לא הצליח לעלות",
+  "Something went wrong while loading. Trying again usually fixes it.": "משהו השתבש בזמן הטעינה. בדרך כלל ניסיון חוזר פותר את זה.",
+  "Technical details": "פרטים טכניים"
 }
