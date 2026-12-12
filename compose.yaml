@@ -1,6 +1,10 @@
 services:
   gods-eye-view:
-    build: .
+    # The development target: the dev server on the bind-mounted checkout. The
+    # Dockerfile's default (last) target is the production server instead.
+    build:
+      context: .
+      target: dev
     # Everything the app writes (.env with your keys, .gev-cache, .gev-logs)
     # lands in the bind-mounted repo, so run as you, not root. UID/GID are
     # unset on Docker Desktop, where the 1000 fallback is ignored anyway.

@@ -221,8 +221,16 @@ export function createBrowserViteConfig({
       headers: BROWSER_HEADERS,
     },
     // The preview server serves the same documents, so it carries the same
-    // framing + CSP hardening (one constant, no drift).
-    preview: { headers: BROWSER_HEADERS },
+    // framing + CSP hardening (one constant, no drift). It is also the
+    // production server (`npm start`, the Docker image's default target), so
+    // it listens where the dev server would: HOST/PORT from the environment
+    // and the same Host allowlist, never Vite's preview defaults.
+    preview: {
+      host: host || 'localhost',
+      port: parseInt(port, 10) || 4173,
+      allowedHosts: [...allowedHosts],
+      headers: BROWSER_HEADERS,
+    },
     define: {
       // vue-i18n holds the locale and catalogs; Core formats the messages
       // (src/ui/i18n.js), so the build drops vue-i18n's message compiler.
