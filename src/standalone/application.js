@@ -10,6 +10,7 @@ import { createStandaloneTools } from './tools.js';
 import { applyDocumentTranslations, followPageLocale } from '../i18n/page.js';
 import { mountApplicationViews } from '../ui/views/index.js';
 import { createGoogleTokenSource } from '../maps/googleTokens.js';
+import { withTrackReplaySources } from './trackReplay.js';
 
 // The existing controls and layer catalog contain page-scoped state.
 let constructed = false;
@@ -74,7 +75,9 @@ export function createStandaloneApplication({
         loaderStatus,
       });
       catalog = createStandaloneCatalog({
-        sources,
+        // Fork addition: flights, military aircraft and vessels record what
+        // they see, so the World Timeline can replay it (src/replay/).
+        sources: withTrackReplaySources(sources),
         streetLevelProviders,
         nepalBoundaryResolver: (signal) =>
           scene.operations.annotationResolver.resolveRegionRingForQuery(

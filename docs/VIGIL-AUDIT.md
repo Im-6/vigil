@@ -47,7 +47,7 @@ capability.
 |---|---|---|
 | 1. Categorized layer controller + density | **Exists** | Data Layers panel grouped by domain (Movement, …); density `dm=DENSE/BALANCED/SPARSE` + `dd` percent in the hash. |
 | 2. Multi-feed ingestion + inspection drawer | **Exists** | ADS-B (adsb.lol, OpenSky), AIS, CelesTrak/TLE, FIRMS and 100+ sources (`DATA_SOURCES.md`); entity cards show heading/alt/speed/source with trails. |
-| 3. Timeline scrubber | **Partly exists** | World Timeline (`src/ui/views/panels/WorldTimeline.vue`) scrubs time-aware layers (weather, satellites, launches) at real-time, 1 min/s, 1 h/s, 1 d/s, 1 wk/s. **Gap:** replay of recorded flight/vessel tracks (pattern-of-life) — live feeds keep short trails, not a history buffer. |
+| 3. Timeline scrubber | **Done** | World Timeline (`src/ui/views/panels/WorldTimeline.vue`) scrubs time-aware layers (weather, satellites, launches) at real-time, 1 min/s, 1 h/s, 1 d/s, 1 wk/s. Track replay (`src/replay/`) records every flight, military aircraft and vessel the live feeds show into a per-contact ring buffer (aircraft every 20 s for the last hour, vessels every minute for the last 2 h) and answers the World Timeline's snapshot-at-a-time requests from it, so the three layers scrub and play back what this browser saw, with trails and selected tracks drawn as they were. The recording stays in memory: nothing is stored or sent, and a reload starts empty. The timeline bar appears once a minute is recorded. Wired in `src/standalone/trackReplay.js`. Tests: `src/replay/*.test.mjs`, `src/standalone/trackReplay.test.mjs`. |
 | 4. Geofencing + alerts | **Done** | Draw an area (TOOLS ▸ Draw), press its radar **Watch** button: VIGIL checks flights, military aircraft and vessels every 5 s (`src/geofence/`) and toasts each entry/exit. Only observed crossings alert — a contact must be seen on one side, then the other — so feed refreshes and dropouts don't cause false alarms. Removed shapes stop their fence; hidden ones pause. Translated into all 14 languages. Tests: `src/geofence/watcher.test.mjs`. |
 | 5. Offline / air-gapped mode | **Done** | Cloud-off button in the top toolbar (or `?offline=1`). `public/vigil-offline-boot.js` runs first in `<head>`: it installs a same-origin-only CSP and wraps fetch/XHR/WebSocket/EventSource/sendBeacon so external hosts and the server's `/api/` provider proxies are refused (only `/api/local-receivers`, on-prem SDR, stays open). Third-party font links sit in an inert `<template>` so the preload scanner never fetches them. The globe uses Cesium's bundled Natural Earth II imagery on the bare ellipsoid; icons use a bundled Material Symbols font; networked layers are not switched on (the saved choice is kept for going back online). Verified in the browser: **0 external requests, 0 bytes**, and the badge counts every refusal. Tests: `src/offline/offline.test.mjs`. |
 
@@ -55,7 +55,6 @@ capability.
 
 1. ~~Geofence alerts~~ — done (see Step 4).
 2. ~~Offline / air-gapped mode~~ — done (see Step 5).
-3. **Track history replay** — ring buffer of positions per tracked entity,
-   driven by the existing World Timeline clock.
+3. ~~Track history replay~~ — done (see Step 3).
 4. **Key hygiene doc** — when Google/Cesium keys are added to Render, restrict
    them by referrer/domain and quota (provider consoles, not code).
