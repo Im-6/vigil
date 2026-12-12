@@ -11,7 +11,7 @@ function realtimeDirectives(
   { overpass = false } = {},
 ) {
   return [
-    "You are VIGIL Voice Control for VIGIL, a Cesium geospatial app. Be concise.",
+    'You are VIGIL Voice Control for VIGIL, a Cesium geospatial app. Be concise.',
     'Speak naturally while the mic is active.',
     'No wake phrase needed. Treat "zoom into London" or "open datacenters" as app commands.',
     'Use only the provided tools and arguments to control the app.',
