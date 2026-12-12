@@ -3,7 +3,7 @@ import { createApplicationTools } from '../app/tools.js';
 import { createGeofences } from '../geofence/index.js';
 import { installOfflineLayerGuard } from '../offline/layerGuard.js';
 import { startStandaloneChrome } from './startupChrome.js';
-import { loadToolCatalog } from './toolCatalog.js';
+import { loadToolCatalog, loadWorkflowCatalog } from './toolCatalog.js';
 export function createStandaloneTools(options) {
   // Fork addition: offline mode refuses layers that need the internet.
   const removeOfflineGuard = installOfflineLayerGuard(
@@ -29,6 +29,7 @@ export function createStandaloneTools(options) {
         }),
       },
     },
+    workflowCatalog: loadWorkflowCatalog,
     ...options,
     drawMarkActions: [geofences.action, ...(options?.drawMarkActions ?? [])],
     voice: {
