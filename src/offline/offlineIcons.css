@@ -1,0 +1,32 @@
+/*
+ * VIGIL offline mode (fork addition): the Material Symbols icon font served
+ * from the app, with the class rule Google's stylesheet supplies online.
+ * Online, Google's font is used; the family here has its own name, and only
+ * :root[data-offline] (set by public/vigil-offline-boot.js) asks for it, so
+ * the browser downloads this copy only while offline.
+ */
+@font-face {
+  font-family: 'VIGIL Offline Symbols';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('@fontsource/material-symbols-outlined/files/material-symbols-outlined-latin-400-normal.woff2')
+    format('woff2');
+}
+
+:where(:root[data-offline]) .material-symbols-outlined {
+  font-family: 'VIGIL Offline Symbols';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
