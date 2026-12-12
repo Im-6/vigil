@@ -283,7 +283,9 @@ export function createTrackRecorder({
     }
     if (fixCount <= settings.maxFixes) return;
     // Over budget: let go of the contacts seen longest ago first.
-    const bySeen = [...contacts].sort((a, b) => a[1].lastSeenMs - b[1].lastSeenMs);
+    const bySeen = [...contacts].sort(
+      (a, b) => a[1].lastSeenMs - b[1].lastSeenMs,
+    );
     for (const [id] of bySeen) {
       if (fixCount <= settings.maxFixes) break;
       forget(id);
@@ -315,7 +317,10 @@ export function createTrackRecorder({
         const lon = finiteOr(record?.longitude);
         if (!id || !known(lat) || !known(lon) || Math.abs(lat) > 90) continue;
         // A fix is never later than the snapshot that brought it.
-        const atMs = Math.min(snapshotMs, finiteOr(fields.timeOf(record), snapshotMs));
+        const atMs = Math.min(
+          snapshotMs,
+          finiteOr(fields.timeOf(record), snapshotMs),
+        );
         let contact = contacts.get(id);
         if (!contact) {
           contact = {
