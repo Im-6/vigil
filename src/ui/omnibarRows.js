@@ -689,9 +689,15 @@ const COMMANDS = Object.freeze([
   cmd('radio', msg('Enable Radio'), 'radio music news listen', 'radio', {
     kind: 'radio',
   }),
-  cmd('voice', msg('Talk to VIGIL'), 'voice mic microphone talk speak', 'radar', {
-    kind: 'mic',
-  }),
+  cmd(
+    'voice',
+    msg('Talk to VIGIL'),
+    'voice mic microphone talk speak',
+    'radar',
+    {
+      kind: 'mic',
+    },
+  ),
 ]);
 
 const withoutPrefix = (label) => label.replace(/^[^:]+:\s*/, '');

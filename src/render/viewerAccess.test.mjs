@@ -144,9 +144,9 @@ test('the record only shrinks', (t) => {
   // origin/main (before it lands) skips this.
   const git = (...args) =>
     execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' });
-  const base = git('merge-base', 'HEAD', 'origin/main').trim();
+  const base = git('merge-base', 'HEAD', 'origin/vigil').trim();
   if (!git('ls-tree', '--name-only', base, '--', BASELINE).trim()) {
-    t.skip(`${BASELINE} is not on origin/main yet`);
+    t.skip(`${BASELINE} is not on origin/vigil yet`);
     return;
   }
   const before = JSON.parse(git('show', `${base}:${BASELINE}`));
