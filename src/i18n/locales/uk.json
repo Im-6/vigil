@@ -5462,5 +5462,13 @@
   "Go online": "Повернутися в онлайн",
   "Offline · air-gapped": "Офлайн · ізоляція",
   "{count} blocked": "Заблоковано: {count}",
-  "Unavailable in offline mode — it needs the internet": "Недоступно в офлайн-режимі — потрібен інтернет"
+  "Unavailable in offline mode — it needs the internet": "Недоступно в офлайн-режимі — потрібен інтернет",
+  "VIGIL couldn't start the 3D globe": "VIGIL не вдалося запустити 3D-глобус",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "Браузер не дозволив VIGIL використовувати 3D-графіку (WebGL), без якої глобус не працює.",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "Увімкніть апаратне прискорення в налаштуваннях браузера, потім перезапустіть браузер.",
+  "Close other tabs that show 3D maps or games, then try again.": "Закрийте інші вкладки з 3D-картами чи іграми, потім спробуйте ще раз.",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "Оновіть браузер і драйвери відеокарти або відкрийте VIGIL в іншому браузері.",
+  "VIGIL couldn't start": "VIGIL не вдалося запустити",
+  "Something went wrong while loading. Trying again usually fixes it.": "Під час завантаження щось пішло не так. Зазвичай допомагає повторна спроба.",
+  "Technical details": "Технічні подробиці"
 }

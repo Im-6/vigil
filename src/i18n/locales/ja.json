@@ -5072,5 +5072,13 @@
   "Go online": "オンラインに戻す",
   "Offline · air-gapped": "オフライン · 隔離",
   "{count} blocked": "{count} 件をブロック",
-  "Unavailable in offline mode — it needs the internet": "オフラインモードでは使用できません — インターネットが必要です"
+  "Unavailable in offline mode — it needs the internet": "オフラインモードでは使用できません — インターネットが必要です",
+  "VIGIL couldn't start the 3D globe": "VIGIL は 3D 地球儀を起動できませんでした",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "ブラウザーが VIGIL に 3D グラフィックス（WebGL）の使用を許可しませんでした。地球儀にはこれが必要です。",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "ブラウザーの設定でハードウェア アクセラレーションをオンにしてから、ブラウザーを再起動してください。",
+  "Close other tabs that show 3D maps or games, then try again.": "3D マップやゲームを表示しているほかのタブを閉じてから、もう一度お試しください。",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "ブラウザーとグラフィックス ドライバーを更新するか、別のブラウザーで VIGIL を開いてください。",
+  "VIGIL couldn't start": "VIGIL を起動できませんでした",
+  "Something went wrong while loading. Trying again usually fixes it.": "読み込み中に問題が発生しました。通常はもう一度試すと解決します。",
+  "Technical details": "技術的な詳細"
 }

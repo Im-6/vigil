@@ -5332,5 +5332,13 @@
   "Go online": "Volver a conectarse",
   "Offline · air-gapped": "Sin conexión · aislado",
   "{count} blocked": "{count} bloqueadas",
-  "Unavailable in offline mode — it needs the internet": "No disponible sin conexión: necesita internet"
+  "Unavailable in offline mode — it needs the internet": "No disponible sin conexión: necesita internet",
+  "VIGIL couldn't start the 3D globe": "VIGIL no pudo iniciar el globo 3D",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "Tu navegador no permitió que VIGIL usara gráficos 3D (WebGL), que el globo necesita.",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "Activa la aceleración por hardware en los ajustes del navegador y luego reinícialo.",
+  "Close other tabs that show 3D maps or games, then try again.": "Cierra otras pestañas que muestren mapas o juegos en 3D y vuelve a intentarlo.",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "Actualiza el navegador y los controladores gráficos, o abre VIGIL en otro navegador.",
+  "VIGIL couldn't start": "VIGIL no pudo iniciarse",
+  "Something went wrong while loading. Trying again usually fixes it.": "Algo salió mal durante la carga. Volver a intentarlo suele solucionarlo.",
+  "Technical details": "Detalles técnicos"
 }

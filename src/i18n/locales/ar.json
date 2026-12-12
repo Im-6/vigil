@@ -5722,5 +5722,13 @@
   "Go online": "العودة إلى الاتصال",
   "Offline · air-gapped": "دون اتصال · معزول",
   "{count} blocked": "{count} محظور",
-  "Unavailable in offline mode — it needs the internet": "غير متاح في وضع عدم الاتصال — يحتاج إلى الإنترنت"
+  "Unavailable in offline mode — it needs the internet": "غير متاح في وضع عدم الاتصال — يحتاج إلى الإنترنت",
+  "VIGIL couldn't start the 3D globe": "تعذّر على VIGIL تشغيل الكرة الأرضية ثلاثية الأبعاد",
+  "Your browser didn't let VIGIL use 3D graphics (WebGL), which the globe needs.": "لم يسمح متصفحك لـ VIGIL باستخدام الرسوميات ثلاثية الأبعاد (WebGL) التي تحتاجها الكرة الأرضية.",
+  "Turn on hardware acceleration in your browser's settings, then restart the browser.": "فعّل تسريع الأجهزة في إعدادات المتصفح، ثم أعد تشغيل المتصفح.",
+  "Close other tabs that show 3D maps or games, then try again.": "أغلق علامات التبويب الأخرى التي تعرض خرائط أو ألعابًا ثلاثية الأبعاد، ثم حاول مرة أخرى.",
+  "Update your browser and graphics drivers, or open VIGIL in another browser.": "حدّث المتصفح وبرامج تشغيل الرسوميات، أو افتح VIGIL في متصفح آخر.",
+  "VIGIL couldn't start": "تعذّر تشغيل VIGIL",
+  "Something went wrong while loading. Trying again usually fixes it.": "حدث خطأ أثناء التحميل. عادةً ما تحل إعادة المحاولة المشكلة.",
+  "Technical details": "التفاصيل التقنية"
 }
