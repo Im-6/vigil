@@ -15,7 +15,8 @@ import { msg, t } from '../i18n/index.js';
  */
 
 /** Words that mark a graphics failure in Cesium's and browsers' messages. */
-const GRAPHICS_ERROR = /\bwebgl\b|\bgpu\b|graphics|rendering context|getcontext/i;
+const GRAPHICS_ERROR =
+  /\bwebgl\b|\bgpu\b|graphics|rendering context|getcontext/i;
 
 /**
  * Whether this browser can create a WebGL context at all. A context made only
