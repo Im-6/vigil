@@ -67,6 +67,23 @@ test('explicit build inputs preserve browser-only defines, plugin order and loop
   }
   assert.ok(!csp.includes("script-src 'self' 'unsafe-inline'"));
   assert.deepEqual(config.preview.headers, config.server.headers);
+  // The preview server is the production server: same bind, port and Host
+  // allowlist as the dev server.
+  assert.equal(config.preview.host, config.server.host);
+  assert.equal(config.preview.port, config.server.port);
+  assert.deepEqual(config.preview.allowedHosts, config.server.allowedHosts);
+  const deployed = createBrowserViteConfig({
+    host: '0.0.0.0',
+    port: '10000',
+    allowedHosts: ['localhost', '127.0.0.1', 'vigil.example.org'],
+  });
+  assert.equal(deployed.preview.host, '0.0.0.0');
+  assert.equal(deployed.preview.port, 10000);
+  assert.deepEqual(deployed.preview.allowedHosts, [
+    'localhost',
+    '127.0.0.1',
+    'vigil.example.org',
+  ]);
   assert.deepEqual(config.define, {
     __VUE_I18N_FULL_INSTALL__: 'false',
     __VUE_I18N_LEGACY_API__: 'false',

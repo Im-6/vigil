@@ -1,10 +1,18 @@
 # syntax=docker/dockerfile:1
 #
-# The dev server is the whole app: Vite serves the client AND runs the API
-# proxies (ADS-B, AIS, Overpass, OpenAI Realtime, ...) as middleware, so there
-# is nothing else to containerise. See compose.yaml for the usual entry point.
+# Vite is the whole app: it serves the client AND runs the API proxies (ADS-B,
+# AIS, Overpass, OpenAI Realtime, ...) as middleware, so there is nothing else
+# to containerise. Two targets share one base:
+#
+#   dev         the development server on a bind-mounted checkout. compose.yaml
+#               builds this one (`target: dev`); edits hot-reload.
+#   production  the default (last) target, which hosts like Render build. It
+#               runs `npm run build` and serves dist/ with the preview server
+#               (scripts/serve-production.mjs): no on-the-fly transforms, no
+#               hot-reload socket, no first-visit dependency optimisation.
+#
 # Same Node as CI (package.json engines, .github/workflows), pinned by digest.
-FROM node:24.22.2-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c
+FROM node:24.22.2-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c AS base
 
 # Puppeteer is only used by the QA scripts; skip its ~150MB Chromium download.
 ENV PUPPETEER_SKIP_DOWNLOAD=1
@@ -40,10 +48,28 @@ ENV PORT=4173
 EXPOSE 4173
 # node:slim has no curl, so probe with Node's built-in fetch. 127.0.0.1 is
 # always on the Host allowlist, and the generous start period covers Vite's
-# first-run dependency optimisation.
+# first-run dependency optimisation (dev) or the preview server's start.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
   CMD ["node", "-e", "fetch('http://127.0.0.1:'+(Number.parseInt(process.env.PORT,10)||4173)+'/').then((r)=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+
+FROM base AS dev
 # The launcher is `npm run dev` plus one step: it trusts the container's
 # gateway address for Provider Settings, because that is where Docker delivers
 # the host's own browser from (never 127.0.0.1). See scripts/docker-start.mjs.
 CMD ["node", "scripts/docker-start.mjs"]
+
+FROM base AS production
+# The browser keys are compiled into the bundle (build/vite.js `define`), so
+# they must be present when the build runs. Render passes a service's
+# environment variables to the Docker build as these build args; elsewhere use
+# `docker build --build-arg NAME=value`. They are browser keys by design:
+# restrict them to your domain in the provider's console (docs/VIGIL-AUDIT.md).
+ARG GOOGLE_MAPS_API_KEY
+ARG CESIUM_ION_TOKEN
+ARG MAPILLARY_CLIENT_TOKEN
+ARG PHOTON_URL
+RUN npm run build
+# HOST and PORT come from the base stage; a host's own PORT (Render sets one)
+# replaces 4173 at run time. Server-side keys (OpenAI, OpenSky, ...) are read
+# from the run-time environment, never baked into the image.
+CMD ["node", "scripts/serve-production.mjs"]
