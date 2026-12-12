@@ -1,6 +1,6 @@
 /**
  * VIGIL geofences (fork addition): the "Watch" button on a drawn area's row in
- * UTILITIES ▸ Draw, and the timer that checks armed areas.
+ * TOOLS ▸ Draw, and the timer that checks armed areas.
  *
  * Wiring: src/standalone/tools.js passes `geofence.action` among the Draw row
  * actions; src/app/tools.js hands the annotation board to `attach()` once it
