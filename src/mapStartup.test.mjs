@@ -75,6 +75,7 @@ async function standaloneStartup(Cesium, credentials, fetchImpl) {
     createApplication: (options) => options,
     createStandalonePlaceSearch: () => ({}),
     createStandaloneCatalog: () => ({}),
+    withTrackReplaySources: (sources) => sources,
     createGoogleTokenSource: () => createGoogleTokenSource({ fetchImpl }),
     selectMapStartupRoute,
     // The default renderer's load; the scene below draws with none.
