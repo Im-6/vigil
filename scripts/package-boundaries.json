@@ -552,7 +552,10 @@
       "src/ui/stores/areas.js",
       "src/ui/views/panels/AreasPanel.vue",
       "src/ui/views/panels/AreaPage.vue",
-      "src/annotations/drawMode.js"
+      "src/annotations/drawMode.js",
+      "src/themes/themeState.js",
+      "src/offline/state.js",
+      "src/browserStorage.js"
     ],
     "external": ["@mapbox/vector-tile", "pbf", "pinia", "vue", "vue-i18n"]
   },
@@ -2155,7 +2158,9 @@
       "src/ui/wildlifeSightingCard.js",
       "src/ui/wildlifeSightingPlacement.js",
       "src/view/index.js",
-      "src/worldFocus.js"
+      "src/worldFocus.js",
+      "src/offline/state.js",
+      "src/maps/naturalEarth.js"
     ],
     "external": [
       "@mapbox/vector-tile",
@@ -2804,7 +2809,8 @@
       "src/i18n/marker.js",
       "src/layers/aircraft/classification.js",
       "src/layers/aircraft/index.js",
-      "src/render/camera/poseSignature.js"
+      "src/render/camera/poseSignature.js",
+      "src/offline/state.js"
     ],
     "external": ["cesium"]
   },
@@ -3210,7 +3216,8 @@
       "src/sky/icrf.js",
       "src/sky/stars.js",
       "src/sources/retryAfter.js",
-      "src/time/frameWait.js"
+      "src/time/frameWait.js",
+      "src/maps/naturalEarth.js"
     ],
     "external": ["@mapbox/vector-tile", "cesium", "kdbush", "pbf"]
   },
@@ -3299,7 +3306,8 @@
       "src/sources/requestDeadline.js",
       "src/ui/unitLabels.js",
       "src/layers/recentImagery/sclCloud.js",
-      "src/layers/recentImagery/siteCloud.js"
+      "src/layers/recentImagery/siteCloud.js",
+      "src/maps/naturalEarth.js"
     ],
     "external": ["cesium", "geotiff"]
   },
@@ -4926,7 +4934,10 @@
       "src/render/occlusion/depthProbe.js",
       "src/render/recession.js",
       "src/render/rendererOf.js",
-      "src/sources/retryAfter.js"
+      "src/sources/retryAfter.js",
+      "src/browserStorage.js",
+      "src/offline/state.js",
+      "src/maps/naturalEarth.js"
     ],
     "external": ["@mapbox/vector-tile", "cesium", "kdbush", "pbf"]
   },
@@ -6681,7 +6692,10 @@
       "src/app/recentImageryWorkflow.js",
       "src/ui/views/panels/RecentImageryRunPanel.vue",
       "src/ui/imageryHost.js",
-      "src/layers/recentImagery/placeArea.js"
+      "src/layers/recentImagery/placeArea.js",
+      "src/offline/state.js",
+      "src/share/hashGuards.js",
+      "src/maps/naturalEarth.js"
     ],
     "external": [
       "@jtarrio/signals",
@@ -7667,7 +7681,8 @@
       "src/ui/vueRuntime.js",
       "src/worldFocus.js",
       "src/layers/recentImagery/sclCloud.js",
-      "src/layers/recentImagery/siteCloud.js"
+      "src/layers/recentImagery/siteCloud.js",
+      "src/maps/naturalEarth.js"
     ],
     "external": [
       "@jtarrio/signals",
@@ -8026,7 +8041,8 @@
       "src/share/follow.js",
       "src/time/worldClock.js",
       "src/ui/shareRestoration.js",
-      "src/ui/uiLifetime.js"
+      "src/ui/uiLifetime.js",
+      "src/offline/state.js"
     ],
     "external": []
   },
