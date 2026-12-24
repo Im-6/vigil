@@ -53,6 +53,23 @@ export function missingBuildMessage(root, exists = existsSync) {
   );
 }
 
+/**
+ * A public server keeps serving when one request's promise rejects unhandled:
+ * Node would otherwise end the process, and every visitor would wait out a
+ * restart (about a minute on Render's free instance). The rejection is
+ * logged. An uncaught exception still ends the process, as it should, since
+ * the server's state can no longer be trusted.
+ * @param {NodeJS.Process} [proc]
+ * @param {Pick<Console, 'error'>} [log]
+ */
+export function keepServingOnUnhandledRejection(proc = process, log = console) {
+  proc.on('unhandledRejection', (reason) => {
+    const detail =
+      reason instanceof Error ? reason.stack || reason.message : String(reason);
+    log.error(`[VIGIL] Unhandled promise rejection: ${detail}`);
+  });
+}
+
 async function start() {
   const missing = missingBuildMessage(ROOT);
   if (missing) {
@@ -60,6 +77,7 @@ async function start() {
     process.exitCode = 1;
     return;
   }
+  keepServingOnUnhandledRejection();
   // The config factory reads HOST (server/standalone/vite.config.js).
   process.env.HOST = productionHost(process.env);
   const { preview } = await import('vite');
@@ -75,7 +93,9 @@ async function start() {
 
 if (isDirectInvocation(process.argv[1], MODULE_PATH)) {
   start().catch((error) => {
-    console.error(`[VIGIL] Production server failed to start: ${error.message}`);
+    console.error(
+      `[VIGIL] Production server failed to start: ${error.message}`,
+    );
     process.exitCode = 1;
   });
 }

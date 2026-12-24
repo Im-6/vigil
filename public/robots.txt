@@ -1,0 +1,5 @@
+# The /api routes are live data proxies with per-visitor rate limits and, for
+# some providers, a quota the deployment pays for. Crawlers have nothing to
+# index there.
+User-agent: *
+Disallow: /api/

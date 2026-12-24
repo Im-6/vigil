@@ -64,6 +64,42 @@ page while it starts. The production build makes VIGIL itself start and load
 faster once awake, but it cannot remove that wait: only a paid instance type,
 which does not sleep, does. That is a plan choice in Render, not a code change.
 
+## What the production server adds
+
+- **Precompressed, long-cached assets.** `npm run build` writes a Brotli
+  (`.br`) and a gzip (`.gz`) copy of every script, stylesheet and data file
+  (`build/productionAssets.js`), and `npm start` sends those instead of
+  compressing each file again for each visitor. Files under `/assets/` carry a
+  content hash in their name, so they are cached for a year
+  (`Cache-Control: public, max-age=31536000, immutable`); the page itself and
+  the files without a hash are still revalidated on every visit.
+- **HSTS and an explicit referrer policy** on every page and file
+  (`PRODUCTION_HEADERS` in `build/vite.js`), alongside the CSP the development
+  server already sends.
+- **`GET /api/health`** answers `{"status":"ok","uptimeSeconds":n}` and
+  contacts no provider. Point an uptime monitor at
+  `https://<your host>/api/health`. Render's own *Health Check Path* field is
+  optional: its checks may arrive with a Host header the allowlist does not
+  name, so if you set it and Render then reports the service unhealthy, clear
+  the field again.
+- **`robots.txt`** asks crawlers to stay off `/api/`, whose routes spend
+  per-visitor rate limits and, for some providers, the deployment's quota.
+- An unhandled promise rejection is logged instead of ending the process.
+
+`npm run smoke:production` checks all of this against the real build; CI runs
+it after `npm run build`.
+
+## Feeds on a cloud host
+
+Some public feeds limit or refuse requests from cloud providers' shared
+addresses. On the Render deploy (checked 2026-12-24), `/api/flights` answered
+`OpenSky proxy error` with and without a position, and `/api/military`
+answered adsb.lol's `429 Too Many Requests`, so Flights and Military aircraft
+stay empty. Signed-in OpenSky requests are the likeliest way back for Flights:
+create an API client in your OpenSky account and set `OPENSKY_CLIENT_ID` and
+`OPENSKY_CLIENT_SECRET` in the service's environment (server-side keys, read
+at run time, so a restart is enough).
+
 ## Docker elsewhere
 
 ```sh
