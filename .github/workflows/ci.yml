@@ -40,6 +40,13 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
 
+      # Vite is a dev dependency but also the production server (npm start),
+      # so the audit covers dev dependencies too. Only critical advisories
+      # fail the build; lower ones are left to the monthly update PRs.
+      - name: Audit dependencies for critical advisories
+        if: matrix.node == '24.22.2'
+        run: npm audit --audit-level=critical
+
       - name: Run setup policy checks
         run: npm run doctor -- --json
 

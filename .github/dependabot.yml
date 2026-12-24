@@ -1,0 +1,24 @@
+# Dependency update pull requests, kept to a reviewable trickle: one grouped
+# pull request a month for each ecosystem's minor and patch releases. Major
+# versions are left to a person, since VIGIL also takes upstream's own
+# dependency changes when it syncs with God's Eye View.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
