@@ -13,6 +13,13 @@
  * news); a contact that first appears in its feed inside the area (a feed
  * refresh adding coverage) is not an entry; and one that drops out of its feed
  * is not taken to have left — it is forgotten quietly after `forgetAfterMs`.
+ *
+ * A contact that sits on a fence's edge (a ship at anchor, a holding pattern,
+ * position jitter between feed updates) would otherwise alert at every flip.
+ * After an alert, the same contact and fence stay quiet for `quietMs`; when
+ * that ends, one alert reports where the contact is then, if it differs from
+ * what was last reported. A genuine crossing is never lost, only held back
+ * until the quiet time ends.
  */
 import { pointInRing } from '../geoDistance.js';
 
@@ -25,6 +32,7 @@ export const FENCE_LAYERS = Object.freeze([
 
 export const TICK_MS = 5000;
 const FORGET_AFTER_MS = 120_000;
+export const QUIET_AFTER_ALERT_MS = 60_000;
 const MAX_PER_LAYER = 20_000;
 
 /** The polygons of a Polygon or MultiPolygon, as arrays of rings. */
@@ -113,19 +121,25 @@ export function createGeofenceWatcher({
   onCrossings,
   now = () => Date.now(),
   forgetAfterMs = FORGET_AFTER_MS,
+  quietMs = QUIET_AFTER_ALERT_MS,
 }) {
   /**
    * id → { id, name, fence, paused, sides }, where `sides` maps every contact
-   * key seen while the fence is armed to its last known side:
-   * { inside: boolean, at: lastSeenMs }.
+   * key seen while the fence is armed to its last known side and the side
+   * last reported for it: { inside, reported, quietUntil, at: lastSeenMs }.
    */
   const fences = new Map();
+
+  /** A contact seen for the first time: its side is the baseline, not news. */
+  function firstSight(fence, contact, at) {
+    const inside = insideFence(fence, contact.lat, contact.lon);
+    return { inside, reported: inside, quietUntil: 0, at };
+  }
 
   /** Every current contact's side of a fence, as a fresh `sides` map. */
   function baseline(fence, list, at) {
     const sides = new Map();
-    for (const c of list)
-      sides.set(c.key, { inside: insideFence(fence, c.lat, c.lon), at });
+    for (const c of list) sides.set(c.key, firstSight(fence, c, at));
     return sides;
   }
   const countInside = (sides) =>
@@ -163,9 +177,10 @@ export function createGeofenceWatcher({
   }
 
   /**
-   * One check. A crossing is only reported when a contact was last seen on
-   * the other side: one first seen this tick (a feed adding coverage, a new
-   * flight) only sets its baseline, wherever it is.
+   * One check. A crossing is only reported when a contact was last reported
+   * on the other side: one first seen this tick (a feed adding coverage, a
+   * new flight) only sets its baseline, wherever it is, and one that alerted
+   * within `quietMs` waits until that time is up.
    */
   function tick() {
     if (!fences.size) return [];
@@ -175,16 +190,22 @@ export function createGeofenceWatcher({
     for (const entry of fences.values()) {
       if (entry.paused) continue;
       for (const contact of list) {
-        const inside = insideFence(entry.fence, contact.lat, contact.lon);
-        const before = entry.sides.get(contact.key);
-        if (before && before.inside !== inside)
-          events.push({
-            fenceId: entry.id,
-            fenceName: entry.name,
-            type: inside ? 'enter' : 'leave',
-            contact,
-          });
-        entry.sides.set(contact.key, { inside, at });
+        const side = entry.sides.get(contact.key);
+        if (!side) {
+          entry.sides.set(contact.key, firstSight(entry.fence, contact, at));
+          continue;
+        }
+        side.inside = insideFence(entry.fence, contact.lat, contact.lon);
+        side.at = at;
+        if (side.inside === side.reported || at < side.quietUntil) continue;
+        events.push({
+          fenceId: entry.id,
+          fenceName: entry.name,
+          type: side.inside ? 'enter' : 'leave',
+          contact,
+        });
+        side.reported = side.inside;
+        side.quietUntil = at + quietMs;
       }
       // Contacts gone from their feed are forgotten quietly.
       for (const [key, side] of entry.sides)

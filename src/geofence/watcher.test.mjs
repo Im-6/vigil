@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  QUIET_AFTER_ALERT_MS,
   compileFence,
   createGeofenceWatcher,
   crossingMessages,
@@ -85,12 +86,61 @@ test('entering and leaving each alert once', () => {
     [['enter', 'A', 'Harbor']],
   );
   assert.deepEqual(h.watcher.tick(), [], 'staying inside is not news');
+  h.advance(60_000);
   h.set([contact('A', 3, 3)]);
   assert.deepEqual(
     h.watcher.tick().map((e) => [e.type, e.contact.id]),
     [['leave', 'A']],
   );
   assert.equal(h.reported.length, 2);
+});
+
+test('a contact flickering on the edge alerts once, then reports where it settled', () => {
+  const h = harness([contact('A', 0, 1.5)]);
+  h.watcher.arm({ id: 'z', name: 'Harbor', geometry: SQUARE });
+  const flips = [];
+  // In and out across the east edge every tick for half a minute.
+  for (let i = 0; i < 6; i += 1) {
+    h.advance(5_000);
+    h.set([contact('A', 0, i % 2 ? 1.01 : 0.99)]);
+    flips.push(...h.watcher.tick().map((e) => e.type));
+  }
+  assert.deepEqual(flips, ['enter'], 'one alert, not six');
+  // It ends up outside; once the quiet time is over that is reported once.
+  h.set([contact('A', 0, 1.2)]);
+  h.advance(QUIET_AFTER_ALERT_MS);
+  assert.deepEqual(
+    h.watcher.tick().map((e) => e.type),
+    ['leave'],
+  );
+  assert.deepEqual(h.watcher.tick(), []);
+});
+
+test('a contact that comes back to the side last reported is no news', () => {
+  const h = harness([contact('A', 5, 5)]);
+  h.watcher.arm({ id: 'z', name: 'Harbor', geometry: SQUARE });
+  h.set([contact('A', 0, 0)]);
+  assert.equal(h.watcher.tick().length, 1);
+  h.advance(5_000);
+  h.set([contact('A', 3, 3)]);
+  assert.deepEqual(h.watcher.tick(), [], 'quiet just after the entry');
+  h.advance(5_000);
+  h.set([contact('A', 0, 0)]);
+  h.advance(QUIET_AFTER_ALERT_MS);
+  assert.deepEqual(h.watcher.tick(), [], 'still inside, as last reported');
+});
+
+test('the quiet time is per contact: others still alert at once', () => {
+  const h = harness([contact('A', 5, 5), contact('B', 5, 5)]);
+  h.watcher.arm({ id: 'z', name: 'Harbor', geometry: SQUARE });
+  h.set([contact('A', 0, 0), contact('B', 5, 5)]);
+  assert.equal(h.watcher.tick().length, 1);
+  h.advance(5_000);
+  h.set([contact('A', 0, 0), contact('B', 0, 0)]);
+  assert.deepEqual(
+    h.watcher.tick().map((e) => [e.type, e.contact.id]),
+    [['enter', 'B']],
+  );
 });
 
 test('a contact that drops out of its feed is forgotten, not reported as leaving', () => {

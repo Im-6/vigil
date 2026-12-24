@@ -44,6 +44,10 @@
 
   /** On-premises API routes that never leave the machine (local SDR receivers). */
   var ALLOWED_API = ['/api/local-receivers'];
+  // The server mounts /api by its router's rule: the prefix in any letter
+  // case, followed by the end, "/" or "." (build/vite.js isApiPath). The
+  // guard matches the same way, so /API/flights cannot slip past it.
+  var API_PATH = /^\/api(?:$|[/.])/i;
 
   var state = { on: true, blocked: 0, recent: [] };
   window.__vigilOffline = state;
@@ -94,9 +98,17 @@
     if (target.protocol === 'data:' || target.protocol === 'blob:')
       return false;
     if (target.origin !== location.origin) return true;
-    if (target.pathname.indexOf('/api/') !== 0) return false;
-    for (var i = 0; i < ALLOWED_API.length; i += 1)
-      if (target.pathname.indexOf(ALLOWED_API[i]) === 0) return false;
+    var pathname = target.pathname.toLowerCase();
+    if (!API_PATH.test(pathname)) return false;
+    for (var i = 0; i < ALLOWED_API.length; i += 1) {
+      var allowed = ALLOWED_API[i];
+      if (
+        pathname === allowed ||
+        pathname.indexOf(allowed + '/') === 0 ||
+        pathname.indexOf(allowed + '?') === 0
+      )
+        return false;
+    }
     return true;
   }
   var urlOf = function (input) {

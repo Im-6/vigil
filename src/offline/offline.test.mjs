@@ -123,6 +123,27 @@ test('offline: external hosts and provider proxies are refused, local data is no
   ]);
 });
 
+test('offline: provider proxies are refused in every spelling the server routes', async () => {
+  const page = boot({ stored: '1' });
+  const { fetch } = page.window;
+  for (const url of [
+    '/API/flights',
+    '/Api/vessels',
+    '/api',
+    '/api.json',
+    'https://vigil.test/aPi/military',
+    '/x/../api/flights',
+    '/api/local-receivers-elsewhere/aircraft',
+    '/API/Local-Receivers-x',
+  ])
+    await assert.rejects(fetch(url), /Offline mode/, url);
+  // Local receivers stay open in any case; other same-origin paths too.
+  assert.equal(await fetch('/API/local-receivers/aircraft'), 'ok');
+  assert.equal(await fetch('/api/local-receivers'), 'ok');
+  assert.equal(await fetch('/apiary/notes.json'), 'ok');
+  assert.equal(await fetch('/assets/app-12345678.js'), 'ok');
+});
+
 test('?offline=1 and ?offline=0 switch the stored mode', () => {
   assert.equal(boot({ search: '?offline=1' }).store.get('vigil.offline'), '1');
   assert.equal(
