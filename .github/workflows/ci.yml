@@ -63,6 +63,9 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Smoke-test the production server
+        run: npm run smoke:production
+
   street-level-browser:
     # Hermetic: every Mapillary request is answered from fixtures, so the
     # dummy token below never leaves the page.

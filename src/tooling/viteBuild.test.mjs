@@ -66,7 +66,29 @@ test('explicit build inputs preserve browser-only defines, plugin order and loop
     assert.ok(csp.includes(directive), directive);
   }
   assert.ok(!csp.includes("script-src 'self' 'unsafe-inline'"));
-  assert.deepEqual(config.preview.headers, config.server.headers);
+  // The preview server is the production server: the dev server's headers,
+  // plus HSTS and an explicit referrer policy.
+  assert.deepEqual(
+    {
+      ...config.preview.headers,
+      'Strict-Transport-Security': undefined,
+      'Referrer-Policy': undefined,
+    },
+    {
+      ...config.server.headers,
+      'Strict-Transport-Security': undefined,
+      'Referrer-Policy': undefined,
+    },
+  );
+  assert.equal(
+    config.preview.headers['Strict-Transport-Security'],
+    'max-age=31536000',
+  );
+  assert.equal(
+    config.preview.headers['Referrer-Policy'],
+    'strict-origin-when-cross-origin',
+  );
+  assert.equal(config.server.headers['Strict-Transport-Security'], undefined);
   // The preview server is the production server: same bind, port and Host
   // allowlist as the dev server.
   assert.equal(config.preview.host, config.server.host);
@@ -157,7 +179,13 @@ test('build helper does not discover environment values or construct local provi
     );
     assert.deepEqual(
       config.plugins.slice(4).map((plugin) => plugin.name),
-      ['embed-framing', 'panel-build', 'locale-chunks'],
+      [
+        'embed-framing',
+        'panel-build',
+        'locale-chunks',
+        'vigil-production-assets',
+        'vigil-precompress',
+      ],
     );
   } finally {
     if (before === undefined) delete process.env.GOOGLE_MAPS_API_KEY;
@@ -168,7 +196,7 @@ test('build helper does not discover environment values or construct local provi
 test('root config keeps the standalone provider order', () => {
   const config = standaloneConfig({ mode: 'test' }, { nominatimStorageDir });
   const standaloneProviders = config.plugins
-    .slice(4, -8)
+    .slice(4, -11)
     .map((plugin) => plugin.name);
   assert.equal(
     standaloneProviders.filter((name) => name === 'gemini-live-proxy').length,
@@ -184,18 +212,23 @@ test('root config keeps the standalone provider order', () => {
       .localProviderPlugins({ nominatimStorageDir })
       .map((plugin) => plugin.name),
   );
-  assert.equal(config.plugins.at(-9).name, 'gev-key-setup');
+  assert.equal(config.plugins.at(-12).name, 'gev-key-setup');
   // Token fallback follows real providers and local MCP before the API 404.
-  assert.equal(config.plugins.at(-8).name, 'local-mcp');
-  assert.equal(config.plugins.at(-7).name, 'google-token-unavailable');
+  assert.equal(config.plugins.at(-11).name, 'local-mcp');
+  assert.equal(config.plugins.at(-10).name, 'google-token-unavailable');
   // Dev-only, under its own path.
-  assert.equal(config.plugins.at(-6).name, 'conformance-references');
-  assert.equal(config.plugins.at(-5).name, 'api-not-found');
+  assert.equal(config.plugins.at(-9).name, 'conformance-references');
+  // Liveness, answered before the API 404.
+  assert.equal(config.plugins.at(-8).name, 'vigil-health');
+  assert.equal(config.plugins.at(-7).name, 'api-not-found');
   // Config-only, so it sits after the provider slice rather than in it.
-  assert.equal(config.plugins.at(-4).name, 'gev-unwatched-runtime-dirs');
-  assert.equal(config.plugins.at(-3).name, 'embed-framing');
-  assert.equal(config.plugins.at(-2).name, 'panel-build');
-  assert.equal(config.plugins.at(-1).name, 'locale-chunks');
+  assert.equal(config.plugins.at(-6).name, 'gev-unwatched-runtime-dirs');
+  assert.equal(config.plugins.at(-5).name, 'embed-framing');
+  assert.equal(config.plugins.at(-4).name, 'panel-build');
+  assert.equal(config.plugins.at(-3).name, 'locale-chunks');
+  // Preview-only and build-only delivery of the built assets.
+  assert.equal(config.plugins.at(-2).name, 'vigil-production-assets');
+  assert.equal(config.plugins.at(-1).name, 'vigil-precompress');
 });
 
 test('standalone config passes a validated Photon setting into the browser define', () => {

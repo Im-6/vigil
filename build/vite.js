@@ -7,6 +7,10 @@ import { embedFramingPlugin } from './embed-framing.js';
 import { panelBuildPlugin } from './panel.js';
 import { photonEndpointSetting } from './photonEndpoint.js';
 import { localeChunksPlugin } from './localeChunks.js';
+import {
+  precompressPlugin,
+  productionAssetsPlugin,
+} from './productionAssets.js';
 
 /**
  * The repository root (this file lives at `<root>/build/vite.js`), as a
@@ -70,6 +74,20 @@ export const BROWSER_HEADERS = Object.freeze({
   'Content-Security-Policy': BROWSER_CSP,
   // Responses are only ever used as the type the server declares.
   'X-Content-Type-Options': 'nosniff',
+});
+
+/**
+ * Headers the preview server adds, because it is the production server
+ * (`npm start`) and a deployment answers over HTTPS. Browsers ignore
+ * Strict-Transport-Security on plain-HTTP responses, so a preview on
+ * localhost is unaffected. The referrer policy is the browsers' default,
+ * stated so an embedding proxy cannot loosen it: referrer-restricted Google
+ * keys still see the site's origin (docs/VIGIL-AUDIT.md, item 4).
+ */
+export const PRODUCTION_HEADERS = Object.freeze({
+  ...BROWSER_HEADERS,
+  'Strict-Transport-Security': 'max-age=31536000',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
 });
 
 /**
@@ -169,6 +187,12 @@ export function createBrowserViteConfig({
       panelBuildPlugin(),
       // Only the startup language's catalog loads with the page.
       localeChunksPlugin(),
+      // Preview only: precompressed copies and year-long caching of hashed
+      // assets. Preview hooks run before Vite's own compression and static
+      // files, and after the Host check (enforce: 'pre').
+      productionAssetsPlugin(),
+      // Build only, after vite-plugin-cesium has copied Cesium into dist/.
+      precompressPlugin(),
     ],
     ...(publicDir === undefined ? {} : { publicDir }),
     // A production build must not clean the dependency cache a running dev
@@ -229,7 +253,7 @@ export function createBrowserViteConfig({
       host: host || 'localhost',
       port: parseInt(port, 10) || 4173,
       allowedHosts: [...allowedHosts],
-      headers: BROWSER_HEADERS,
+      headers: PRODUCTION_HEADERS,
     },
     define: {
       // vue-i18n holds the locale and catalogs; Core formats the messages
