@@ -1,7 +1,12 @@
 /**
- * VIGIL theme state (fork addition): light/dark mode, accent hue and the
- * interface + data fonts. Stored in localStorage and applied to <html>:
+ * VIGIL theme state (fork addition): look, light/dark mode, accent hue, the
+ * interface + data fonts and the status banner. Stored in localStorage and
+ * applied to <html>:
  *
+ *   data-look="console"    → the generated console look (theme-variants.css)
+ *                            and src/themes/console.css; "neon" keeps the
+ *                            stylesheets' own sci-fi look
+ *   data-banner            → the console's status banner (console.css)
  *   data-theme="light"     → the generated light variant (theme-variants.css)
  *   data-accent + --vigil-accent-hue → the generated accent variant
  *   --font-sans / --font-mono        → every component's font (foundation.css
@@ -13,14 +18,32 @@ const STORAGE_KEY = 'vigil.theme.v1';
 const CHANGE_EVENT = 'vigil:theme-change';
 export const OPEN_EVENT = 'vigil:open-themes';
 
+/** Looks: the analyst console (default) or the original neon HUD. */
+export const LOOKS = Object.freeze([
+  {
+    id: 'console',
+    label: 'Console', // i18n-ignore: Themes page is English-only for now
+    note: 'Default · calm, dense, analyst workstation', // i18n-ignore: Themes page is English-only for now
+  },
+  {
+    id: 'neon',
+    label: 'Neon HUD', // i18n-ignore: Themes page is English-only for now
+    note: 'The original glowing sci-fi look', // i18n-ignore: Themes page is English-only for now
+  },
+]);
+
 export const MODES = Object.freeze([
   { id: 'dark', label: 'Dark', icon: 'dark_mode' }, // i18n-ignore: Themes page is English-only for now
   { id: 'light', label: 'Light', icon: 'light_mode' }, // i18n-ignore: Themes page is English-only for now
   { id: 'system', label: 'System', icon: 'tune' }, // i18n-ignore: Themes page is English-only for now
 ]);
 
-/** Accent presets; `hue: null` is the stylesheet's own cyan. */
+/**
+ * Accent presets; `hue: null` is the stylesheet's own cyan (hue 190 on the
+ * console look, which recolors the accent family itself).
+ */
 export const ACCENTS = Object.freeze([
+  { id: 'signal', label: 'Signal', hue: 208, swatch: 'hsl(208 52% 56%)' }, // i18n-ignore: Themes page is English-only for now
   { id: 'cyan', label: 'Cyan', hue: null, swatch: '#00d4ff' }, // i18n-ignore: Themes page is English-only for now
   { id: 'emerald', label: 'Emerald', hue: 152, swatch: 'hsl(152 85% 45%)' }, // i18n-ignore: Themes page is English-only for now
   { id: 'amber', label: 'Amber', hue: 38, swatch: 'hsl(38 95% 52%)' }, // i18n-ignore: Themes page is English-only for now
@@ -34,14 +57,14 @@ export const SANS_FONTS = Object.freeze([
   {
     id: 'inter',
     label: 'Inter', // i18n-ignore: font name
-    note: 'Default · neutral, highly legible',
+    note: 'Neutral, highly legible',
     stack:
       "'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
   },
   {
     id: 'ibm-plex-sans',
     label: 'IBM Plex Sans', // i18n-ignore: font name
-    note: 'Engineered, technical',
+    note: 'Default · engineered, technical',
     stack: "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif",
   },
   {
@@ -71,13 +94,13 @@ export const MONO_FONTS = Object.freeze([
   {
     id: 'jetbrains-mono',
     label: 'JetBrains Mono', // i18n-ignore: font name
-    note: 'Default · crisp HUD readouts',
+    note: 'Crisp HUD readouts',
     stack: "'JetBrains Mono Variable', 'JetBrains Mono', 'SF Mono', monospace",
   },
   {
     id: 'ibm-plex-mono',
     label: 'IBM Plex Mono', // i18n-ignore: font name
-    note: 'Pairs with Plex Sans',
+    note: 'Default · pairs with Plex Sans',
     stack: "'IBM Plex Mono', 'SF Mono', monospace",
   },
   {
@@ -96,12 +119,17 @@ export const MONO_FONTS = Object.freeze([
 ]);
 
 export const DEFAULTS = Object.freeze({
+  look: 'console',
   mode: 'dark',
-  accent: 'cyan',
-  hue: 190,
-  sans: 'inter',
-  mono: 'jetbrains-mono',
+  accent: 'signal',
+  hue: 208,
+  sans: 'ibm-plex-sans',
+  mono: 'ibm-plex-mono',
+  banner: true,
 });
+
+/** The console accent's hue for the stylesheet's own cyan. */
+const CONSOLE_CYAN_HUE = 190;
 
 const byId = (list, id) => list.find((item) => item.id === id);
 
@@ -109,12 +137,14 @@ const byId = (list, id) => list.find((item) => item.id === id);
 export function normalize(raw) {
   const state = { ...DEFAULTS };
   if (!raw || typeof raw !== 'object') return state;
+  if (byId(LOOKS, raw.look)) state.look = raw.look;
   if (byId(MODES, raw.mode)) state.mode = raw.mode;
   if (byId(ACCENTS, raw.accent)) state.accent = raw.accent;
   const hue = Number(raw.hue);
   if (Number.isFinite(hue)) state.hue = Math.round(((hue % 360) + 360) % 360);
   if (byId(SANS_FONTS, raw.sans)) state.sans = raw.sans;
   if (byId(MONO_FONTS, raw.mono)) state.mono = raw.mono;
+  if (typeof raw.banner === 'boolean') state.banner = raw.banner;
   return state;
 }
 
@@ -161,10 +191,19 @@ export function applyTheme(state, doc = globalThis.document, matchMedia) {
   else root.removeAttribute('data-theme');
   root.style.colorScheme = mode;
 
+  const look = byId(LOOKS, state.look) ? state.look : DEFAULTS.look;
+  root.setAttribute('data-look', look);
+  if (look === 'console' && state.banner !== false)
+    root.setAttribute('data-banner', '');
+  else root.removeAttribute('data-banner');
+
   const hue = accentHue(state);
   if (hue === null) {
     root.removeAttribute('data-accent');
-    root.style.removeProperty('--vigil-accent-hue');
+    // The console look draws its accent on the hue variable even for cyan.
+    if (look === 'console')
+      root.style.setProperty('--vigil-accent-hue', String(CONSOLE_CYAN_HUE));
+    else root.style.removeProperty('--vigil-accent-hue');
   } else {
     root.setAttribute('data-accent', state.accent);
     root.style.setProperty('--vigil-accent-hue', String(hue));
@@ -174,7 +213,10 @@ export function applyTheme(state, doc = globalThis.document, matchMedia) {
   root.style.setProperty('--font-mono', byId(MONO_FONTS, state.mono).stack);
 
   const meta = doc.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute('content', mode === 'light' ? '#f0f0f5' : '#0a0a0f');
+  meta?.setAttribute(
+    'content',
+    mode === 'light' ? '#f0f0f5' : look === 'console' ? '#07090c' : '#0a0a0f',
+  );
 }
 
 /** Saves, applies and announces a new theme. */

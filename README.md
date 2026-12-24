@@ -59,7 +59,9 @@ and follows its updates. On top of it, VIGIL adds:
   `?offline=1` in the address, blocks every request to outside hosts before
   the page loads anything. Layers that need the internet say so instead of
   failing quietly.
-- **Themes.** Light and dark mode, accent colors and locally bundled fonts, on
+- **Themes.** A calm analyst-console look by default (graphite panels, one
+  muted accent, IBM Plex type, a status banner), the original neon HUD as an
+  option, light and dark mode, accent colors and locally bundled fonts, on
   their own Themes page.
 - **Security hardening.** Values read from a shared link are checked and
   clamped before use. [docs/VIGIL-AUDIT.md](docs/VIGIL-AUDIT.md) records what

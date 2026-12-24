@@ -13,7 +13,13 @@
  *     its hue but darkens enough to read on light surfaces);
  *   - an ACCENT variant: declarations that use the cyan accent family,
  *     re-emitted with those colors on hsl(var(--vigil-accent-hue) …), active
- *     while the root has data-accent — so any hue works, for both themes.
+ *     while the root has data-accent — so any hue works, for both themes;
+ *   - a CONSOLE look (the default, data-look="console"): the analyst-console
+ *     palette. Neon glows become plain shadows, the accent family becomes a
+ *     calmer accent on --vigil-accent-hue, status colors lose some saturation,
+ *     near-black surfaces turn a cool graphite, and large corner radii shrink
+ *     to a few pixels, and very wide letter-spacing tightens. data-look="neon" keeps the stylesheets' own look.
+ *     Hand-written console touches live in src/themes/console.css.
  *
  * Re-run after pulling upstream changes to the stylesheets:
  *   npm run themes
@@ -106,7 +112,9 @@ const fmt = ([r, g, b, a]) => {
     : `rgba(${c(r)}, ${c(g)}, ${c(b)}, ${alpha})`;
 };
 
-const SHADOW_PROPS = /^(box-shadow|text-shadow|filter|-webkit-filter)$/;
+// Custom properties named for a shadow hold shadows too (--glass-shadow…).
+const SHADOW_PROPS =
+  /^(box-shadow|text-shadow|filter|-webkit-filter|--[\w-]*shadow[\w-]*)$/;
 
 /** The light-theme counterpart of one color, given the property it paints. */
 function lightColor([r, g, b, a], prop) {
@@ -141,6 +149,91 @@ function onAccentHue([r, g, b, a]) {
   const pct = (v) => `${Math.round(v * 1000) / 10}%`;
   const alpha = Math.round(clamp(a) * 1000) / 1000;
   return `hsl(var(--vigil-accent-hue) ${pct(s)} ${pct(l)}${alpha === 1 ? '' : ` / ${alpha}`})`;
+}
+
+// ── Console look ──────────────────────────────────────────────────────────
+
+/** The console accent's hue when no accent is picked (a calm signal blue). */
+const CONSOLE_HUE = 208;
+
+const hslText = (h, s, l, a) => {
+  const pct = (v) => `${Math.round(v * 1000) / 10}%`;
+  const alpha = Math.round(clamp(a) * 1000) / 1000;
+  return `hsl(${h} ${pct(s)} ${pct(l)}${alpha === 1 ? '' : ` / ${alpha}`})`;
+};
+
+/**
+ * An accent-family color as the console accent: less neon, same role. Dark
+ * accent tones (text on an accent fill) and light-mode tints keep their
+ * lightness; only the brightest dark-mode tones come down.
+ */
+function consoleAccent([r, g, b, a], light = false) {
+  const [, s, l] = rgbToHsl(r, g, b);
+  return hslText(
+    `var(--vigil-accent-hue, ${CONSOLE_HUE})`,
+    clamp(s * 0.62, 0.32, 0.6),
+    light || l < 0.3 ? l : Math.min(l, 0.66),
+    a,
+  );
+}
+
+/** A colored glow: a plain dark shadow for boxes, nothing for text. */
+function isGlow([r, g, b], prop) {
+  if (!SHADOW_PROPS.test(prop)) return false;
+  const [, s, l] = rgbToHsl(r, g, b);
+  return s >= 0.35 && l > 0.2;
+}
+const unglow = ([, , , a], prop) =>
+  prop === 'box-shadow' || prop.startsWith('--')
+    ? [0, 0, 0, a * 0.35]
+    : [0, 0, 0, 0];
+
+/** The dark console counterpart of one color, or null to keep it. */
+function consoleColor(color, prop) {
+  if (isGlow(color, prop)) return unglow(color, prop);
+  if (SHADOW_PROPS.test(prop)) return null;
+  if (isAccent(color)) return consoleAccent(color);
+  const [r, g, b, a] = color;
+  const [h, s, l] = rgbToHsl(r, g, b);
+  // Status colors (amber, red, green…) keep their meaning, calmer.
+  if (s >= 0.25) return [...hslToRgb(h, s * 0.74, l), a];
+  // Near-black surfaces take a cool graphite tint.
+  if (l < 0.2)
+    return [...hslToRgb(214, clamp(Math.max(s, 0.14), 0, 0.2), l), a];
+  return null;
+}
+
+/** The light console's change to an already-light color, or null. */
+function consoleLightColor(color, prop) {
+  if (isGlow(color, prop)) return unglow(color, prop);
+  if (!SHADOW_PROPS.test(prop) && isAccent(color))
+    return consoleAccent(lightColor(color, prop), true);
+  return null;
+}
+
+/** Big corner radii shrink to a few pixels; pills and circles stay. */
+const RADIUS_PROPS =
+  /^border(-(top|bottom)-(left|right)|-(start|end)-(start|end))?-radius$/;
+function consoleRadius(value) {
+  let found = false;
+  const out = value.replace(/(-?\d*\.?\d+)(px|rem)\b/g, (match, num, unit) => {
+    const px = unit === 'rem' ? Number(num) * 16 : Number(num);
+    if (!(px > 4) || px >= 99) return match;
+    found = true;
+    return `${Math.min(6, Math.round(4 + (px - 4) * 0.15))}px`;
+  });
+  return found ? out : value;
+}
+
+/** Very wide letter-spacing (the neon HUD's) tightens toward 0.1em. */
+function consoleTracking(value) {
+  const m = /^(-?\d*\.?\d+)(em|rem|px)$/.exec(value.trim());
+  if (!m) return value;
+  const v = Number(m[1]);
+  const [limit, keep] = m[2] === 'px' ? [2, 0.3] : [0.12, 0.35];
+  if (!(v > limit)) return value;
+  const next = Math.round((limit + (v - limit) * keep) * 100) / 100;
+  return `${next}${m[2]}`;
 }
 
 /** Rewrites every color in a value; returns null when it has none. */
@@ -305,13 +398,56 @@ ${lightAccent.css}`,
   ];
   const accentCount = darkAccent.count + lightAccent.count;
 
+  // Console look: every color-bearing declaration for dark (as for light, so
+  // the cascade between rules holds), the accent family and glows for light,
+  // and every corner radius and letter-spacing for both. Emitted after the accent variants so
+  // the console accent wins while the console look is on.
+  const consoleDark = buildVariant(
+    sheets,
+    '[data-look="console"]:not([data-theme="light"])',
+    (decl) => {
+      if (!COLOR_PROPS.test(decl.prop) || decl.prop === 'color-scheme')
+        return null;
+      const mapped = mapColors(decl.value, (c) => consoleColor(c, decl.prop));
+      if (mapped) return mapped;
+      return decl.prop.startsWith('--') ? null : decl.value;
+    },
+  );
+  const consoleLight = buildVariant(
+    sheets,
+    '[data-theme="light"][data-look="console"]',
+    (decl) =>
+      COLOR_PROPS.test(decl.prop)
+        ? mapColors(decl.value, (c) => consoleLightColor(c, decl.prop))
+        : null,
+  );
+  const consoleShape = buildVariant(sheets, '[data-look="console"]', (decl) =>
+    RADIUS_PROPS.test(decl.prop)
+      ? consoleRadius(decl.value)
+      : decl.prop === 'letter-spacing'
+        ? consoleTracking(decl.value)
+        : null,
+  );
+  const consoleCount =
+    consoleDark.count + consoleLight.count + consoleShape.count;
+
   const header = `/* GENERATED by scripts/generate-themes.mjs — do not edit by hand.
    Re-run \`npm run themes\` after the stylesheets change.
-   Light declarations: ${light.count}. Accent declarations: ${accentCount}. */\n`;
+   Light declarations: ${light.count}. Accent declarations: ${accentCount}.
+   Console declarations: ${consoleCount}. */\n`;
+  const consoleParts = [
+    `/* ── Console look (dark) ── */
+${consoleDark.css}`,
+    `/* ── Console look (light) ── */
+${consoleLight.css}`,
+    `/* ── Console look (corners and letter-spacing) ── */
+${consoleShape.css}`,
+  ];
   return {
-    css: `${header}\n${light.css}\n\n${accentParts.join('\n\n')}\n`,
+    css: `${header}\n${light.css}\n\n${accentParts.join('\n\n')}\n\n${consoleParts.join('\n\n')}\n`,
     light: light.count,
     accent: accentCount,
+    console: consoleCount,
   };
 }
 
@@ -330,6 +466,6 @@ if (process.argv.includes('--check')) {
   mkdirSync(path.dirname(OUT), { recursive: true });
   writeFileSync(OUT, result.css);
   console.log(
-    `Wrote ${path.relative(ROOT, OUT)}: ${result.light} light, ${result.accent} accent declarations, ${(result.css.length / 1024).toFixed(0)} KB.`,
+    `Wrote ${path.relative(ROOT, OUT)}: ${result.light} light, ${result.accent} accent, ${result.console} console declarations, ${(result.css.length / 1024).toFixed(0)} KB.`,
   );
 }

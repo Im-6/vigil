@@ -1,0 +1,244 @@
+/*
+ * Console look (fork addition): the hand-written part of VIGIL's default
+ * analyst-console theme, on :root[data-look='console']. The generated part
+ * (calmer accent, no neon glows, graphite surfaces, small corners, tighter
+ * letter-spacing) is in src/themes/generated/theme-variants.css; this file
+ * adds what the generator cannot infer. data-look='neon' skips all of it.
+ */
+
+/* ── Tokens (both modes) ─────────────────────── */
+:root[data-look='console'] {
+  --panel-radius: 4px;
+  --btn-radius: 3px;
+  /* Solid panels read as instruments; a light blur only softens the globe. */
+  --glass-blur: 10px;
+  --glass-backdrop: blur(var(--glass-blur)) saturate(1.05);
+  --dock-label-font-weight: 600;
+  --dock-label-letter-spacing: 0.08rem;
+  --transition-smooth: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --vigil-banner-height: 18px;
+}
+
+/* ── Palette (dark) ──────────────────────────── */
+:root[data-look='console']:not([data-theme='light']) {
+  --bg-dark: #07090c;
+  --glass-bg: rgba(11, 14, 19, 0.9);
+  --glass-bg-strong: rgba(11, 14, 19, 0.95);
+  --glass-well: rgba(150, 170, 195, 0.06);
+  --glass-well-hover: rgba(150, 170, 195, 0.11);
+  --glass-border: rgba(150, 170, 195, 0.16);
+  --glass-border-hover: rgba(150, 170, 195, 0.3);
+  --glass-border-focus: hsl(var(--vigil-accent-hue, 208) 60% 64% / 0.8);
+  --glass-focus-ring: 0 0 0 2px hsl(var(--vigil-accent-hue, 208) 60% 60% / 0.28);
+  --glass-divider: rgba(150, 170, 195, 0.11);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --accent: hsl(var(--vigil-accent-hue, 208) 55% 62%);
+  --accent-dim: hsl(var(--vigil-accent-hue, 208) 55% 60% / 0.14);
+  --accent-glow: hsl(var(--vigil-accent-hue, 208) 50% 55% / 0.16);
+  --scroll-thumb: rgba(150, 170, 195, 0.32);
+  --scroll-track: rgba(150, 170, 195, 0.06);
+  /* Secondary text stays readable on the panels (WCAG AA for small type). */
+  --text-primary: #dfe5ec;
+  --text-secondary: rgba(223, 229, 236, 0.66);
+  --text-dim: rgba(223, 229, 236, 0.44);
+  --menu-bg: #0d1116;
+  --dock-label-color: rgba(186, 200, 216, 0.74);
+}
+
+/* ── Palette (light) ─────────────────────────── */
+:root[data-look='console'][data-theme='light'] {
+  --bg-dark: #e9ecf0;
+  --glass-bg: rgba(246, 247, 249, 0.94);
+  --glass-bg-strong: rgba(246, 247, 249, 0.97);
+  --glass-border: rgba(30, 42, 58, 0.16);
+  --glass-border-hover: rgba(30, 42, 58, 0.28);
+  --glass-divider: rgba(30, 42, 58, 0.1);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --glass-shadow:
+    0 6px 18px rgba(20, 30, 45, 0.14), 0 1px 2px rgba(20, 30, 45, 0.12);
+  --accent: hsl(var(--vigil-accent-hue, 208) 58% 38%);
+  --accent-dim: hsl(var(--vigil-accent-hue, 208) 58% 40% / 0.12);
+  --accent-glow: hsl(var(--vigil-accent-hue, 208) 50% 40% / 0.14);
+  --text-primary: #141a22;
+  --text-secondary: rgba(20, 26, 34, 0.68);
+  --text-dim: rgba(20, 26, 34, 0.48);
+  --menu-bg: #f4f5f7;
+}
+
+/* Component rules below start with
+   :root[data-look='console']:is([data-theme], :not([data-theme])), which
+   matches in both modes with the same specificity as the generated console
+   rules, so these hand-written touches win over them by coming later. */
+
+/* ── Brand: a quiet wordmark, no halo ────────── */
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #title-bar
+  .title-glow {
+  display: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme])) #title-bar h1 {
+  font-size: 18px;
+  letter-spacing: 0.32em;
+  text-shadow: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #title-bar
+  .title-logo {
+  width: 36px;
+  filter: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #title-bar
+  .subtitle {
+  letter-spacing: 0.22em;
+  color: var(--text-secondary);
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #style-indicator
+  .indicator-value {
+  font-size: 14px;
+  letter-spacing: 0.24em;
+  text-shadow: none;
+}
+
+/* ── Top toolbar: one grouped instrument strip ── */
+/* On the phone layout the buttons keep their own touch-sized boxes. */
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #top-center-actions {
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--panel-radius);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  body:not(.mobile-shell)
+  #top-center-actions
+  button {
+  width: 32px;
+  height: 30px;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #top-center-actions
+  button {
+  border-color: transparent;
+  border-radius: var(--btn-radius);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #top-center-actions
+  button:hover,
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #top-center-actions
+  button:focus-visible {
+  border-color: var(--glass-border);
+  background: var(--glass-well-hover);
+  color: var(--text-primary);
+  transform: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #top-center-actions
+  button:active {
+  transform: none;
+  background: var(--accent-dim);
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  #top-center-actions
+  button[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--accent-dim);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Data reads as data: even figures in every readout. */
+:root[data-look='console'] :where([class*='readout'], [class*='hud'], time) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Status banner ───────────────────────────── */
+/* A thin marking band across the top, in the manner of a workstation's
+   handling banner: the console's data is open-source and public. */
+.vigil-banner {
+  display: none;
+}
+
+:root[data-look='console'][data-banner] .vigil-banner {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75em;
+  height: var(--vigil-banner-height);
+  border-bottom: 1px solid rgba(120, 190, 140, 0.28);
+  background: #13281c;
+  color: #a9d6b6;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+
+:root[data-look='console'][data-theme='light'][data-banner] .vigil-banner {
+  border-bottom-color: rgba(30, 90, 50, 0.3);
+  background: #d5eadc;
+  color: #1d4a2c;
+}
+
+.vigil-banner__sep {
+  opacity: 0.55;
+}
+
+/* Out of the way where the screen is small, recorded or kept clean. */
+@media (max-width: 720px), (max-height: 520px) {
+  :root[data-look='console'][data-banner] .vigil-banner {
+    display: none;
+  }
+}
+
+:root[data-look='console'][data-banner]
+  :is(body.ui-clean-view, body.recording-mode, body.mobile-shell)
+  .vigil-banner {
+  display: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  body.mobile-shell
+  #top-center-actions {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:root[data-look='console']:is([data-theme], :not([data-theme]))
+  body.mobile-shell
+  #top-center-actions
+  button {
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+}
